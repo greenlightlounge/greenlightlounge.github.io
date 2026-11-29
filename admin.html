@@ -411,12 +411,26 @@ function backup() {
 function account() {
   if (Store.mode === "github") {
     const r = Store.repo;
-    $("#view").innerHTML = `<div class="card" style="max-width:620px"><h3>GitHub bağlantısı</h3>
+    $("#view").innerHTML = `<div class="card" style="max-width:620px"><h3>${Store.hasPassword ? "Panel şifresini değiştir" : "Panel şifresi belirle"}</h3>
+      <p class="mut" style="margin-top:0">${Store.hasPassword ? "Yeni şifre bundan sonra tüm cihazlarda geçerli olur; eski şifre çalışmaz." : "Şifre belirledikten sonra panele her cihazdan yalnızca bu şifreyle girersiniz; GitHub anahtarına gerek kalmaz."} Tahmin edilmesi zor, en az 10 karakterli bir şifre seçin (harf, rakam ve sembol karışık).</p>
+      <form id="spf"><label class="f"><span>Yeni şifre <small>(en az 8 karakter)</small></span><input type="password" id="s1" autocomplete="new-password" minlength="8" required></label>
+      <label class="f"><span>Yeni şifre (tekrar)</span><input type="password" id="s2" autocomplete="new-password" required></label>
+      <button class="btn p" id="spb">Şifreyi kaydet</button></form></div>
+      <div class="card" style="max-width:620px"><h3>GitHub bağlantısı</h3>
       <p style="margin-top:0">Değişiklikler <b>${esc(r.owner)}/${esc(r.repo)}</b> deposuna kaydedilir ve sitede genellikle 1–2 dakika içinde görünür.</p>
-      <p class="mut">Panele giriş, GitHub'da oluşturduğunuz erişim anahtarıyla yapılır. Anahtar yalnızca bu cihazın tarayıcısında saklanır. Başka bir cihazdan girmek için aynı anahtarı kullanabilir ya da yeni bir anahtar oluşturabilirsiniz.</p>
+      <p class="mut">GitHub erişim anahtarı, panel şifrenizle şifrelenmiş olarak depoda saklanır; şifreyi bilmeyen kimse kullanamaz. Anahtarın süresi dolarsa GitHub'da yenisini oluşturup bu alana yapıştırarak girin ve şifrenizi yeniden kaydedin.</p>
       <p class="mut">Bir anahtarı iptal etmek için: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → anahtarı seçip <i>Delete</i>.</p>
       <div class="qa"><a class="btn" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Anahtarlarımı yönet ↗</a><a class="btn" href="https://github.com/${esc(r.owner)}/${esc(r.repo)}/commits" target="_blank" rel="noopener">Değişiklik geçmişi ↗</a><button class="btn d" id="forget">Bu cihazdan çıkış yap</button></div></div>`;
     $("#forget").onclick = async () => { await Store.logout(); showLogin(); };
+    $("#spf").onsubmit = async e => {
+      e.preventDefault();
+      const a = $("#s1").value, b = $("#s2").value;
+      if (a.length < 8) return toast("Şifre en az 8 karakter olmalı", true);
+      if (a !== b) return toast("Şifreler eşleşmiyor", true);
+      $("#spb").disabled = true; $("#spb").textContent = "Kaydediliyor…";
+      try { await Store.setPassword(a); toast("Panel şifresi kaydedildi"); account(); }
+      catch (err) { toast(err.message, true); $("#spb").disabled = false; $("#spb").textContent = "Şifreyi kaydet"; }
+    };
     return;
   }
   const demo = Store.mode !== "server";
@@ -550,12 +564,16 @@ async function showLogin() {
   $("#pw").autocomplete = setupMode ? "new-password" : "current-password";
   const demo = Store.mode === "demo", ghm = Store.mode === "github";
   $("#lNote").hidden = !(demo || ghm);
-  $("#pwL").textContent = ghm ? "GitHub erişim anahtarı" : "Şifre";
-  $("#pw").placeholder = ghm ? "github_pat_…" : "";
-  if (ghm) {
+  const ghPw = ghm && st.hasPassword;
+  $("#pwL").textContent = ghm && !ghPw ? "GitHub erişim anahtarı" : "Şifre";
+  $("#pw").placeholder = ghm && !ghPw ? "github_pat_…" : "";
+  if (ghPw) {
+    $("#lText").textContent = `${D.settings.name || "Menü"} yönetimine giriş yapın.`;
+    $("#lNote").innerHTML = "Şifrenizi unuttuysanız bu alana GitHub erişim anahtarınızı yapıştırarak da girebilir, ardından Hesap bölümünden yeni şifre belirleyebilirsiniz.";
+  } else if (ghm) {
     const r = Store.repo;
     $("#lText").textContent = `${D.settings.name || "Menü"} yönetimine GitHub anahtarınızla giriş yapın.`;
-    $("#lNote").innerHTML = `İlk kez mi giriyorsunuz? <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Yeni anahtar oluşturun ↗</a>: <b>Repository access</b> → <i>Only select repositories</i> → <b>${esc(r.owner)}/${esc(r.repo)}</b>; <b>Permissions</b> → <i>Contents</i>: <b>Read and write</b>. Oluşan anahtarı buraya yapıştırın. Anahtar yalnızca bu cihazda saklanır.`;
+    $("#lNote").innerHTML = `İlk kez mi giriyorsunuz? <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Yeni anahtar oluşturun ↗</a>: <b>Repository access</b> → <i>Only select repositories</i> → <b>${esc(r.owner)}/${esc(r.repo)}</b>; <b>Permissions</b> → <i>Contents</i>: <b>Read and write</b>. Oluşan anahtarı buraya yapıştırın. Girişten sonra <b>Hesap</b> bölümünden kendi şifrenizi belirleyebilirsiniz.`;
   } else $("#lNote").innerHTML = "Önizleme modu: şifre <b>demo</b>. Yapılan değişiklikler yalnızca bu tarayıcıda saklanır; sunucuya yüklediğinizde tüm ziyaretçilere yansır.";
   $("#pw").focus();
 }
@@ -565,7 +583,9 @@ $("#lf").onsubmit = async e => {
   try {
     if (setupMode) { if (pw.length < 8) throw new Error("Şifre en az 8 karakter olmalı."); if (pw !== $("#pw2").value) throw new Error("Şifreler eşleşmiyor."); await Store.setup(pw); }
     else await Store.login(pw);
-    $("#pw").value = $("#pw2").value = ""; enter();
+    $("#pw").value = $("#pw2").value = "";
+    if (Store.mode === "github" && !Store.hasPassword) { view = "account"; setTimeout(() => toast("Şimdi kendi panel şifrenizi belirleyin"), 300); }
+    enter();
   } catch (err) { $("#lErr").textContent = err.message; }
 };
 async function enter() {

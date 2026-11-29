@@ -5,7 +5,11 @@
    - "demo":   ikisi de yoksa (önizleme) değişiklikler yalnızca o tarayıcıda saklanır. */
 window.Store = (() => {
   const LS = "greenlight_menu_demo_v2", TK = "greenlight_gh_token";
-  const MENU_PATH = "data/menu.json";
+  const MENU_PATH = "data/menu.json", AUTH_PATH = "data/auth.json";
+  /* Oturum anahtarı yalnızca bu sekme açıkken tutulur (sessionStorage) */
+  const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
+  const ssDel = k => { try { sessionStorage.removeItem(k); } catch (e) {} };
   let mode = "demo", csrf = null, token = null, sha = null, queue = Promise.resolve();
 
   /* GitHub deposu: assets/config.js içinde yazılıysa oradan, yoksa adresten bulunur */
@@ -23,7 +27,7 @@ window.Store = (() => {
       ...opt, cache: "no-store",
       headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) }
     }).catch(() => { throw new Error("GitHub'a ulaşılamadı. İnternet bağlantınızı kontrol edin."); });
-    if (r.status === 401) { token = null; lsDel(TK); throw new Error("GitHub anahtarı geçersiz veya süresi dolmuş. Lütfen tekrar giriş yapın."); }
+    if (r.status === 401) { token = null; ssDel(TK); throw new Error("GitHub anahtarı geçersiz veya süresi dolmuş. Lütfen tekrar giriş yapın."); }
     if (r.status === 403) throw new Error("Bu anahtarın depoya yazma izni yok (Contents: Read and write gerekli).");
     return r;
   }
@@ -63,7 +67,8 @@ window.Store = (() => {
   async function load() {
     if (GH) {
       mode = "github";
-      token = lsGet(TK);
+      const old = lsGet(TK); if (old) { ssSet(TK, old); lsDel(TK); } // eski sürümden taşı
+      token = ssGet(TK);
       try {
         const r = await fetch(MENU_PATH + "?t=" + Date.now(), { cache: "no-store" });
         if (r.ok) return normalize(await r.json());
@@ -100,8 +105,8 @@ window.Store = (() => {
 
   async function status() {
     if (mode === "github") {
-      if (!token) return { setup: false, authed: false, github: true };
-      try { await checkToken(token); return { setup: false, authed: true, github: true }; } catch (e) { return { setup: false, authed: false, github: true }; }
+      if (!token) { const a = await readAuth(); hasPw = !!a; return { setup: false, authed: false, github: true, hasPassword: hasPw }; }
+      try { await checkToken(token); hasPw = !!(await readAuth()); return { setup: false, authed: true, github: true, hasPassword: hasPw }; } catch (e) { token = null; ssDel(TK); hasPw = !!(await readAuth()); return { setup: false, authed: false, github: true, hasPassword: hasPw }; }
     }
     if (mode !== "server") return { setup: false, authed: lsGet(LS + "_auth") === "1" || sessionAuthed };
     const r = await fetch("api.php?action=status", { cache: "no-store", credentials: "same-origin" });
@@ -120,10 +125,49 @@ window.Store = (() => {
     if (!j.permissions || !j.permissions.push) throw new Error("Anahtarın bu depoya yazma izni yok (Contents: Read and write).");
     return true;
   }
+  /* ---- Şifreyle giriş: GitHub anahtarı, kullanıcının şifresinden türetilen anahtarla (PBKDF2 + AES-GCM) şifrelenip depoda saklanır ---- */
+  const ITER = 600000;
+  const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function deriveKey(pw, salt, iter) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function readAuth() {
+    try { // önce GitHub API (anında güncel), olmazsa sitedeki kopya
+      const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${AUTH_PATH}?ref=${GH.branch}&t=${Date.now()}`, { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
+      if (r.status === 404) return null;
+      if (r.ok) { const j = await r.json(); return JSON.parse(unb64(j.content)); }
+    } catch (e) {}
+    try { const r = await fetch(AUTH_PATH + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) return await r.json(); } catch (e) {}
+    return null;
+  }
+  async function setPassword(pw) {
+    if (mode !== "github" || !token) throw new Error("Önce giriş yapın.");
+    if (String(pw).length < 8) throw new Error("Şifre en az 8 karakter olmalı.");
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(pw, salt, ITER);
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(token));
+    const doc = { v: 1, kdf: "PBKDF2-SHA256", iter: ITER, salt: toB64(salt), iv: toB64(iv), data: toB64(ct), updatedAt: new Date().toISOString() };
+    let cur = null; const r = await gh(AUTH_PATH); if (r.ok) cur = (await r.json()).sha;
+    const ok = await ghPut(AUTH_PATH, b64(JSON.stringify(doc, null, 1)), "Panel şifresi güncellendi", cur);
+    if (ok === null) throw new Error("Şifre kaydedilemedi, tekrar deneyin.");
+    hasPw = true; return true;
+  }
+  let hasPw = false, fails = 0;
   async function login(password) {
     if (mode === "github") {
-      const t = String(password || "").trim();
-      await checkToken(t); token = t; lsSet(TK, t); return true;
+      const v = String(password || "").trim();
+      if (/^(github_pat_|ghp_)/.test(v)) { await checkToken(v); token = v; ssSet(TK, v); return true; } // yedek: anahtarla giriş
+      const a = await readAuth();
+      if (!a) throw new Error("Henüz panel şifresi belirlenmemiş. GitHub erişim anahtarınızla giriş yapın.");
+      if (fails >= 3) await new Promise(r => setTimeout(r, 1500 * fails));
+      let t;
+      try { const key = await deriveKey(password, fromB64(a.salt), a.iter || ITER); t = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(a.iv) }, key, fromB64(a.data))); }
+      catch (e) { fails++; throw new Error("Şifre hatalı."); }
+      fails = 0;
+      try { await checkToken(t); } catch (e) { throw new Error("Şifre doğru ama kayıtlı GitHub anahtarı artık geçersiz (süresi dolmuş olabilir). Yeni bir anahtarla giriş yapıp şifrenizi yeniden belirleyin."); }
+      token = t; ssSet(TK, t); return true;
     }
     if (mode !== "server") {
       if (password !== "demo") throw new Error("Şifre hatalı. Önizleme modunda şifre: demo");
@@ -132,7 +176,7 @@ window.Store = (() => {
     const j = await api("login", { password }); csrf = j.csrf; return true;
   }
   async function setup(password) { const j = await api("setup", { password }); csrf = j.csrf; return true; }
-  async function logout() { if (mode === "server") await api("logout"); if (mode === "github") { token = null; lsDel(TK); } sessionAuthed = false; csrf = null; }
+  async function logout() { if (mode === "server") await api("logout"); if (mode === "github") { token = null; ssDel(TK); lsDel(TK); } sessionAuthed = false; csrf = null; }
   /* Admin paneli açıldığında en güncel menüyü (yayın gecikmesi olmadan) doğrudan depodan okur */
   async function loadLatest() { if (mode !== "github" || !token) return null; const d = await ghRead(); return normalize(d); }
   async function changePassword(current, next) { if (mode !== "server") throw new Error("Önizleme modunda şifre değiştirilemez."); await api("password", { current, next }); }
@@ -189,7 +233,7 @@ window.Store = (() => {
     return await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(new Error("Görsel okunamadı.")); fr.readAsDataURL(blob); });
   }
 
-  return { load, loadLatest, save, status, login, setup, logout, changePassword, uploadImage, resetDemo, normalize, get mode() { return mode; }, get repo() { return GH; } };
+  return { load, loadLatest, setPassword, get hasPassword() { return hasPw; }, save, status, login, setup, logout, changePassword, uploadImage, resetDemo, normalize, get mode() { return mode; }, get repo() { return GH; } };
 })();
 
 /* Ortak yardımcılar */

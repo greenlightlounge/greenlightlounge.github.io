@@ -20,7 +20,7 @@ Veritabanı gerekmez: tüm menü `data/menu.json` dosyasında tutulur.
 3. Yönetim paneline giriş için bir **erişim anahtarı** oluşturun: GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens → Generate new token**
    - *Repository access*: **Only select repositories** → bu depo
    - *Permissions → Contents*: **Read and write**
-4. `https://kullaniciadi.github.io/admin.html` adresini açıp anahtarı yapıştırın. Anahtar yalnızca o cihazın tarayıcısında saklanır.
+4. `https://kullaniciadi.github.io/admin.html` adresini açıp anahtarı yapıştırın, ardından **Hesap** bölümünden kendi panel şifrenizi belirleyin. Bundan sonra her cihazdan yalnızca bu şifreyle girersiniz (anahtar, şifrenizle şifrelenmiş olarak `data/auth.json` içinde saklanır). Şifreyi unutursanız giriş alanına anahtarı yapıştırıp yeni şifre belirleyebilirsiniz.
 5. Paneldeki her değişiklik depoya kaydedilir; sitede genellikle 1–2 dakika içinde görünür.
 
 > GitHub Pages PHP çalıştırmaz; bu kurulumda `api.php` kullanılmaz, zararı da yoktur.
