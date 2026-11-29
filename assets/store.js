@@ -123,6 +123,15 @@ window.Store = (() => {
     if (r.status === 404) throw new Error(`Bu anahtar ${GH.owner}/${GH.repo} deposunu göremiyor. Anahtarı oluştururken bu depoyu seçin.`);
     const j = await r.json();
     if (!j.permissions || !j.permissions.push) throw new Error("Anahtarın bu depoya yazma izni yok (Contents: Read and write).");
+    /* Yazma iznini gerçekten sına: var olan dosyaya bilerek yanlış sürümle yazmayı dene.
+       İzin varsa GitHub 409 (çakışma) döner ve hiçbir şey değişmez; izin yoksa 403/404 döner. */
+    const H = { Accept: "application/vnd.github+json", Authorization: `Bearer ${t}` };
+    const base = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${MENU_PATH}`;
+    const g = await fetch(`${base}?ref=${GH.branch}&t=${Date.now()}`, { headers: H, cache: "no-store" }).catch(() => null);
+    if (g && g.ok) {
+      const w = await fetch(base, { method: "PUT", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ message: "izin kontrolü", content: "", sha: "0".repeat(40), branch: GH.branch }) }).catch(() => null);
+      if (w && (w.status === 403 || w.status === 404)) throw new Error(`Bu anahtar ${GH.owner}/${GH.repo} deposuna yazamıyor. Doğru anahtarı (Green Light Menu Paneli) yapıştırdığınızdan emin olun.`);
+    }
     return true;
   }
   /* ---- Şifreyle giriş: GitHub anahtarı, kullanıcının şifresinden türetilen anahtarla (PBKDF2 + AES-GCM) şifrelenip depoda saklanır ---- */
