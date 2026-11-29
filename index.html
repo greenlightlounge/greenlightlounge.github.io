@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Light Menü</title>
+<meta name="description" content="Green Light Lounge Bistro Cafe dijital menü">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath d=%27M32 2l26 15v30L32 62 6 47V17Z%27 fill=%27%231f6b5a%27 stroke=%27%23d9b36a%27 stroke-width=%274%27/%3E%3Cpath d=%27M32 44c-9-4-12-12-8-20 5 3 8 8 8 14 0-6 3-11 8-14 4 8 1 16-8 20Z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, davetkâr bir lounge; menü kartı kadar net.
+   IDEA: tabeladaki gibi altın çerçeveli yeşil altıgen ve masanın üstüne düşen yeşil ışık.
+   PICTURE: beyaz zeminde yuvarlatılmış lounge fotoğrafı; menüde gerçek yemek fotoğrafları.
+   COLOUR and TYPE: beyaz tema, marka yeşili vurgular, altın detay; Marcellus başlık, Manrope metin.
+   LAYOUT: yapışkan başlık + kategori şeridi, öneriler kaydırıcısı, kategori ızgarası, aranabilir menü. */
+:root{color-scheme:light;--main:#1f6b5a;--acc:#d9b36a;--mainD:#164f43;
+ --bg:#ffffff;--bg2:#eef5f1;--card:#ffffff;
+ --ink:#14211d;--mut:#5a6b65;--line:#dfe8e3;
+ --mainInk:var(--main)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:128px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* Başlık */
+.top{position:sticky;top:0;z-index:30;background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:1}
+.brand .mark{width:42px;height:42px;flex:none}
+.brand .mark img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.brand b{color:var(--main);font:22px/1 Marcellus,serif;letter-spacing:.02em;display:block}
+.brand small{font-size:12px;color:var(--mut);display:block;margin-top:3px}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--main);display:grid;place-items:center}
+.ib:hover{background:var(--bg2)}
+.ib svg{width:20px;height:20px}
+.chips{position:sticky;top:64px;z-index:25;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips .row{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:none}
+.chips .row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;min-height:40px}
+.chip.on{background:var(--main);border-color:var(--main);color:#fff}
+.ann{background:var(--acc);color:#2a2210;font-size:14px;font-weight:600;text-align:center;padding:9px 16px}
+
+/* Hero */
+.hero{background:#fff;color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(28px,5vw,64px)}
+.hero .txt{max-width:560px}
+.hero .lab{display:inline-block;background:var(--bg2);color:var(--mainInk);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(34px,4.6vw,54px);margin:16px 0 12px;color:var(--ink)}
+.hero p{margin:0;max-width:480px;font-size:17px;color:var(--mut)}
+.hero .ph{border-radius:24px;overflow:hidden;aspect-ratio:16/11;background:var(--bg2);box-shadow:0 18px 50px rgba(20,40,34,.14)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0}
+.btn.g{background:var(--main);color:#fff}.btn.o{border:1px solid var(--line);color:var(--ink);background:#fff}
+
+/* Bölümler */
+.band{padding:clamp(36px,5vw,64px) 0}
+.band.alt{background:var(--bg2)}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.hd h2{font-size:clamp(28px,3.4vw,38px)}
+.hd p{margin:6px 0 0;color:var(--mut)}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+
+/* Öneriler kaydırıcısı */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.fcard{flex:0 0 clamp(240px,28vw,290px);scroll-snap-align:start;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);text-align:left;padding:0;display:flex;flex-direction:column}
+.fcard .im{position:relative;aspect-ratio:4/3;background:var(--bg2)}
+.fcard img,.pc img,.cat img,.md img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:10px;top:10px;background:var(--acc);color:#231c0c;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px}
+.fcard .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.fcard .c{font-size:13px;color:var(--mut)}
+.fcard h3{font-size:21px}
+.fcard .pr{margin-top:auto;padding-top:8px;font-weight:800;font-size:18px;color:var(--mainInk);white-space:nowrap}
+
+/* Kategori ızgarası */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}
+.cat:hover{transform:translateY(-3px)}
+.cat .im{aspect-ratio:4/3}
+.cat span{padding:10px 12px 12px;display:flex;justify-content:space-between;gap:6px;align-items:baseline;font-weight:700}
+.cat em{font-style:normal;font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
+
+/* Menü listesi */
+.search{position:relative;margin-bottom:8px}
+.search input{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Manrope,sans-serif;padding:0 48px 0 48px}
+.search svg{position:absolute;left:16px;top:16px;width:20px;height:20px;color:var(--mut)}
+.search .x{position:absolute;right:6px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--mut);display:none}
+.hint{color:var(--mut);font-size:14px;margin:0 0 24px}
+.sec{margin-top:36px}
+.sec>h2{font-size:clamp(26px,3vw,32px);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec>h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px}
+.pc{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:left;width:100%}
+.pc:hover{border-color:var(--mainInk)}
+.pc .im{width:104px;height:104px;border-radius:12px;overflow:hidden;position:relative;background:var(--bg2)}
+.pc .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pc h3{font:700 17px/1.3 Manrope,sans-serif}
+.pc .pr{font-weight:800;color:var(--mainInk);white-space:nowrap}
+.pc p{margin:4px 0 6px;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--bg2);color:var(--mainInk);border:1px solid var(--line)}
+.tag.s{background:var(--acc);color:#231c0c;border-color:var(--acc)}
+.empty{text-align:center;padding:48px 16px;color:var(--mut)}
+.empty button{margin-top:12px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+
+/* Bilgi */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.ic b{display:block;font-size:13px;color:var(--mut);font-weight:700;margin-bottom:4px}
+.ic span{font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
+footer{background:var(--bg2);color:var(--ink);border-top:1px solid var(--line);padding:36px 0 28px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer p{margin:0;max-width:640px;opacity:.85}
+footer a{color:var(--mainInk)}
+
+/* Ürün detay */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(5,15,12,.62);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.md{background:var(--card);color:var(--ink);border-radius:24px;max-width:520px;width:100%;max-height:92vh;overflow:auto;position:relative;animation:pop .22s ease-out}
+@keyframes pop{from{transform:translateY(16px);opacity:0}}
+.md .im{aspect-ratio:4/3}
+.md .b{padding:20px 22px 24px}
+.md h3{font-size:30px;margin:4px 0 8px}
+.md .c{color:var(--mut);font-size:14px;font-weight:600}
+.md p{margin:0 0 14px;color:var(--mut)}
+.md .pr{font-size:24px;font-weight:800;color:var(--mainInk);margin-top:14px}
+.md .cl{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px}
+.skel{min-height:60vh;display:grid;place-items:center;color:var(--mut)}
+@media(max-width:600px){
+ .top .wrap{height:58px}.chips{top:58px}html{scroll-padding-top:118px}
+ .brand b{font-size:19px}.brand .mark{width:36px;height:36px}
+ .hero .wrap{grid-template-columns:1fr;text-align:left}
+ .pc{grid-template-columns:88px minmax(0,1fr);gap:12px}.pc .im{width:88px;height:88px}
+ .pc .t{flex-direction:column;gap:2px}
+ .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .md{border-radius:22px 22px 0 0;max-height:94vh}.ov{align-items:end;padding:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#ust" id="brand"><span class="mark" id="mark"></span><span><b id="bName">Green Light</b><small id="bSub">Lounge · Bistro · Cafe</small></span></a>
+    <button class="ib" id="sBtn" aria-label="Menüde ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <a class="ib" href="#bilgi" aria-label="İletişim ve çalışma saatleri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></a>
+  </div>
+</header>
+<nav class="chips" aria-label="Kategoriler"><div class="row" id="chips"></div></nav>
+<div id="ust"></div>
+<div id="ann" class="ann" hidden></div>
+
+<section class="hero" aria-labelledby="hT">
+ <div class="wrap">
+  <div class="txt">
+    <span class="lab" id="hL">Hoş geldiniz</span>
+    <h1 id="hT">Sabah kahvaltısından gece sohbetine</h1>
+    <p id="hP"></p>
+    <div class="btns"><a class="btn g" href="#menu">Menüyü görüntüle</a><a class="btn o" href="#oneriler">Şefin önerileri</a></div>
+  </div>
+  <div class="ph"><img src="assets/hero.jpg" alt="Green Light lounge"></div>
+ </div>
+</section>
+
+<main>
+  <section class="band" id="oneriler" aria-labelledby="oT">
+    <div class="wrap">
+      <div class="hd"><div><h2 id="oT">Şefin önerileri</h2><p>Mutfağımızın en çok sevilen lezzetleri</p></div>
+        <div class="nav2"><button id="fPrev" aria-label="Önceki">‹</button><button id="fNext" aria-label="Sonraki">›</button></div></div>
+      <div class="rail" id="rail" tabindex="0" aria-label="Önerilen ürünler"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="kategoriler" aria-labelledby="kT">
+    <div class="wrap">
+      <div class="hd"><div><h2 id="kT">Kategoriler</h2><p>Ne yemek istersiniz?</p></div></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="band" id="menu" aria-labelledby="mT">
+    <div class="wrap">
+      <div class="hd"><div><h2 id="mT">Tüm menü</h2></div></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Menüde ara: ürün, içerik veya kategori" aria-label="Menüde ara" autocomplete="off">
+        <button class="x" id="qx" aria-label="Aramayı temizle">×</button>
+      </div>
+      <p class="hint" id="hint">Ürün adı, içerik veya kategoriye göre arayabilirsiniz.</p>
+      <div id="secs"><div class="skel">Menü yükleniyor…</div></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="bilgi" aria-labelledby="bT">
+    <div class="wrap">
+      <div class="hd"><div><h2 id="bT">Bize ulaşın</h2></div></div>
+      <div class="info" id="info"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="fNote"></p>
+    <div><a href="#ust">Başa dön ↑</a> · <a href="admin.html">Yönetim</a></div>
+  </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md"></div></div>
+
+<script src="assets/photos.js"></script>
+<script src="assets/seed.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const { esc, price, norm } = U;
+let D, cats = [], prods = [], byId = {}, q = "";
+
+function applySettings(s) {
+  const main = U.color(s.colorMain, "#1f6b5a"), acc = U.color(s.colorAccent, "#d9b36a");
+  const r = document.documentElement.style;
+  r.setProperty("--main", main); r.setProperty("--acc", acc); r.setProperty("--mainD", U.shade(main, -.09));
+  document.title = (s.name || "Menü") + " Menü";
+  $("#bName").textContent = s.name || ""; $("#bSub").textContent = s.subtitle || "";
+  $("#mark").innerHTML = s.logo ? `<img src="${esc(Photos.src(s.logo))}" alt="">` : U.logo(main, acc);
+  $("#hL").textContent = s.heroLabel || ""; $("#hL").hidden = !s.heroLabel;
+  $("#hT").textContent = s.heroTitle || s.name || ""; $("#hP").textContent = s.heroText || "";
+  $("#ann").textContent = s.announcement || ""; $("#ann").hidden = !s.announcement;
+  $("#fNote").textContent = s.footerNote || "";
+  const ig = String(s.instagram || "").replace(/^@/, "").replace(/[^\w.]/g, "");
+  const items = [
+    ["Adres", s.address], ["Çalışma saatleri", s.hours], ["Telefon", s.phone],
+    ["Instagram", ig ? `<a href="https://instagram.com/${esc(ig)}" rel="noopener" target="_blank">@${esc(ig)}</a>` : "", true],
+    ["Wi-Fi", s.wifi]
+  ].filter(i => i[1]);
+  $("#info").innerHTML = items.map(([k, v, raw]) => `<div class="ic"><b>${k}</b><span>${raw ? v : esc(v)}</span></div>`).join("");
+}
+
+const img = (v, alt = "") => `<img src="${esc(Photos.src(v))}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+const tagsH = p => (p.tags || []).length ? `<div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : "";
+const cur = () => D.settings.currency;
+
+function renderStatic() {
+  $("#rail").innerHTML = prods.filter(p => p.featured).map(p => `<button class="fcard" data-id="${esc(p.id)}">
+    <div class="im">${img(p.image, p.name)}<span class="badge">Şefin önerisi</span></div>
+    <div class="b"><span class="c">${esc(byId[p.categoryId]?.name || "")}</span><h3>${esc(p.name)}</h3><span class="pr">${price(p.price, cur())}</span></div></button>`).join("");
+  $("#oneriler").hidden = !prods.some(p => p.featured);
+  $("#cats").innerHTML = cats.map(c => `<a class="cat" href="#k-${esc(c.id)}"><div class="im">${img(c.image, c.name)}</div>
+    <span>${esc(c.name)}<em>${prods.filter(p => p.categoryId === c.id).length} ürün</em></span></a>`).join("");
+  $("#chips").innerHTML = `<a class="chip" href="#menu" data-k="">Tümü</a>` + (prods.some(p => p.featured) ? `<a class="chip" href="#oneriler" data-k="oneriler">Öneriler</a>` : "") +
+    cats.map(c => `<a class="chip" href="#k-${esc(c.id)}" data-k="k-${esc(c.id)}">${esc(c.name)}</a>`).join("");
+}
+
+function renderList() {
+  const nq = norm(q.trim());
+  let total = 0;
+  const html = cats.map(c => {
+    const list = prods.filter(p => p.categoryId === c.id && (!nq || norm([p.name, p.desc, c.name, (p.tags || []).join(" ")].join(" ")).includes(nq)));
+    total += list.length;
+    if (!list.length) return "";
+    return `<section class="sec" id="k-${esc(c.id)}"><h2>${esc(c.name)}</h2><div class="list">${list.map(p => `<button class="pc" data-id="${esc(p.id)}">
+      <div class="im">${img(p.image, p.name)}</div>
+      <div><div class="t"><h3>${esc(p.name)}</h3><span class="pr">${price(p.price, cur())}</span></div>
+      ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}<div class="tags">${p.featured ? `<span class="tag s">Öneri</span>` : ""}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div></button>`).join("")}</div></section>`;
+  }).join("");
+  $("#secs").innerHTML = total ? html : `<div class="empty"><b>“${esc(q)}” için sonuç bulunamadı.</b><br>Farklı bir kelime deneyin.<br><button id="clr">Aramayı temizle</button></div>`;
+  $("#hint").textContent = nq ? `${total} ürün bulundu` : "Ürün adı, içerik veya kategoriye göre arayabilirsiniz.";
+  $("#qx").style.display = q ? "block" : "none";
+  activeChip = undefined; spy();
+}
+
+let lastFocus = null;
+function openP(id) {
+  const p = prods.find(x => x.id === id); if (!p) return;
+  lastFocus = document.activeElement;
+  $("#md").innerHTML = `<div class="im">${img(p.image, p.name)}</div><button class="cl" aria-label="Kapat">×</button>
+    <div class="b"><span class="c">${esc(byId[p.categoryId]?.name || "")}${p.featured ? " · Şefin önerisi" : ""}</span><h3 id="mdT">${esc(p.name)}</h3>
+    ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}${tagsH(p)}<div class="pr">${price(p.price, cur())}</div></div>`;
+  $("#ov").classList.add("on"); document.body.style.overflow = "hidden";
+  $("#md .cl").focus();
+}
+function closeP() { $("#ov").classList.remove("on"); document.body.style.overflow = ""; lastFocus && lastFocus.focus && lastFocus.focus(); }
+
+/* Kategori şeridi: kaydırma konumuna göre tek bir aktif sekme; tıklamada hedefe tam hizalanır */
+let activeChip, lockUntil = 0, lockY = 0, raf = 0;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const offset = () => $(".top").offsetHeight + $(".chips").offsetHeight + 12;
+const SECTIONS = () => [["oneriler", "oneriler"], ["kategoriler", null], ["menu", ""], ...cats.map(c => ["k-" + c.id, "k-" + c.id]), ["bilgi", null]]
+  .filter(([id]) => { const el = document.getElementById(id); return el && !el.hidden; });
+function mark(k) {
+  if (k === activeChip) return; activeChip = k;
+  const chips = [...document.querySelectorAll(".chip")];
+  chips.forEach(c => c.classList.toggle("on", c.dataset.k === k));
+  const on = chips.find(c => c.dataset.k === k), row = $("#chips");
+  if (on) row.scrollTo({ left: on.offsetLeft - row.clientWidth / 2 + on.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
+}
+function spy() {
+  if (lockUntil) {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    if (Date.now() < lockUntil && Math.abs(scrollY - lockY) > 2 && !atEnd) return;
+    lockUntil = 0;
+  }
+  const y = offset() + 4, list = SECTIONS();
+  let key = null;
+  for (const [id, k] of list) { if (document.getElementById(id).getBoundingClientRect().top <= y) key = k; else break; }
+  const bilgi = document.getElementById("bilgi");
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && bilgi.getBoundingClientRect().top > y) {
+    const last = list.filter(([id]) => id.startsWith("k-")).pop(); if (last) key = last[1];
+  }
+  mark(key);
+}
+addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; spy(); }); }, { passive: true });
+addEventListener("resize", () => spy());
+["wheel", "touchstart", "keydown"].forEach(t => addEventListener(t, () => { lockUntil = 0; }, { passive: true }));
+function goTo(id, chipKey) {
+  const el = document.getElementById(id); if (!el) return;
+  const top = Math.max(0, el.getBoundingClientRect().top + scrollY - offset() + 4);
+  if (chipKey === undefined) { const m = SECTIONS().find(([sid]) => sid === id); chipKey = m ? m[1] : null; }
+  mark(chipKey);
+  lockY = Math.min(top, document.documentElement.scrollHeight - innerHeight);
+  lockUntil = Date.now() + 2500;
+  scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute("href").slice(1); if (!id || id === "ust") { if (id === "ust") { e.preventDefault(); lockUntil = 0; scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); } return; }
+  if (!document.getElementById(id)) return;
+  e.preventDefault();
+  goTo(id, a.classList.contains("chip") ? a.dataset.k : undefined);
+});
+
+document.addEventListener("click", e => {
+  const card = e.target.closest("[data-id]"); if (card) return openP(card.dataset.id);
+  if (e.target.id === "ov" || e.target.closest(".cl")) return closeP();
+  if (e.target.id === "clr") { q = ""; $("#q").value = ""; renderList(); $("#q").focus(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#ov").classList.contains("on")) closeP(); });
+$("#q").addEventListener("input", e => { q = e.target.value; renderList(); });
+$("#qx").addEventListener("click", () => { q = ""; $("#q").value = ""; renderList(); $("#q").focus(); });
+$("#sBtn").addEventListener("click", () => { goTo("menu", ""); setTimeout(() => $("#q").focus({ preventScroll: true }), 700); });
+const step = d => { const r = $("#rail"); r.scrollBy({ left: d * (r.querySelector(".fcard")?.clientWidth + 16 || 280), behavior: "smooth" }); };
+$("#fPrev").addEventListener("click", () => step(-1)); $("#fNext").addEventListener("click", () => step(1));
+$("#rail").addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+Store.load().then(data => {
+  D = data;
+  cats = D.categories.filter(c => c.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
+  byId = Object.fromEntries(cats.map(c => [c.id, c]));
+  prods = D.products.filter(p => p.active !== false && byId[p.categoryId]).sort((a, b) => (a.order || 0) - (b.order || 0));
+  applySettings(D.settings); renderStatic(); renderList();
+});
+}
+</script>
+</body>
+</html>

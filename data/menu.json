@@ -1,0 +1,816 @@
+{
+ "version": 1,
+ "settings": {
+  "name": "Green Light",
+  "subtitle": "Lounge · Bistro · Cafe",
+  "heroLabel": "Hoş geldiniz",
+  "heroTitle": "Sabah kahvaltısından gece sohbetine",
+  "heroText": "Taze hazırlanan tabaklar, ferah içecekler ve keyifli bir lounge atmosferi.",
+  "announcement": "Hafta içi 08:00–12:00 arası kahvaltıya çay sınırsız.",
+  "address": "Paşabey Otel zemin kat, İstanbul",
+  "phone": "0 (212) 000 00 00",
+  "hours": "Her gün 08:00 – 02:00",
+  "instagram": "greenlightlounge",
+  "wifi": "GreenLight_Misafir",
+  "currency": "₺",
+  "footerNote": "Fiyatlarımıza KDV dahildir. Görseller temsilidir. Alerjen bilgisi için lütfen personelimize danışın.",
+  "colorMain": "#1f6b5a",
+  "colorAccent": "#d9b36a",
+  "logo": ""
+ },
+ "categories": [
+  {
+   "id": "kahvalti",
+   "name": "Kahvaltı",
+   "image": "assets/photos/kahvalti.jpg",
+   "active": true,
+   "order": 0
+  },
+  {
+   "id": "baslangic",
+   "name": "Başlangıçlar",
+   "image": "assets/photos/corba.jpg",
+   "active": true,
+   "order": 1
+  },
+  {
+   "id": "salata",
+   "name": "Salatalar",
+   "image": "assets/photos/keci.jpg",
+   "active": true,
+   "order": 2
+  },
+  {
+   "id": "ana",
+   "name": "Ana Yemekler",
+   "image": "assets/photos/bonfile.jpg",
+   "active": true,
+   "order": 3
+  },
+  {
+   "id": "makarna",
+   "name": "Makarnalar",
+   "image": "assets/photos/alfredo.jpg",
+   "active": true,
+   "order": 4
+  },
+  {
+   "id": "pizza",
+   "name": "Pizzalar",
+   "image": "assets/photos/margherita.jpg",
+   "active": true,
+   "order": 5
+  },
+  {
+   "id": "burger",
+   "name": "Burgerler",
+   "image": "assets/photos/cheddar.jpg",
+   "active": true,
+   "order": 6
+  },
+  {
+   "id": "tatli",
+   "name": "Tatlılar",
+   "image": "assets/photos/sufle.jpg",
+   "active": true,
+   "order": 7
+  },
+  {
+   "id": "sicak",
+   "name": "Sıcak İçecekler",
+   "image": "assets/photos/latte.jpg",
+   "active": true,
+   "order": 8
+  },
+  {
+   "id": "soguk",
+   "name": "Soğuk İçecekler",
+   "image": "assets/photos/limonata.jpg",
+   "active": true,
+   "order": 9
+  },
+  {
+   "id": "mocktail",
+   "name": "Mocktail & Shake",
+   "image": "assets/photos/mojito.jpg",
+   "active": true,
+   "order": 10
+  },
+  {
+   "id": "nargile",
+   "name": "Nargile",
+   "image": "assets/photos/nargile.jpg",
+   "active": true,
+   "order": 11
+  }
+ ],
+ "products": [
+  {
+   "id": "p1",
+   "categoryId": "kahvalti",
+   "name": "Green Light Kahvaltı Tabağı",
+   "desc": "Sahanda yumurta, beyaz peynir, kaşar, zeytin, domates, salatalık, bal-kaymak, reçel ve sepet ekmek",
+   "price": 650,
+   "image": "assets/photos/kahvalti.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": true,
+   "active": true,
+   "order": 0
+  },
+  {
+   "id": "p2",
+   "categoryId": "kahvalti",
+   "name": "Serpme Kahvaltı (2 kişilik)",
+   "desc": "20 çeşit soğuk ve sıcak lezzet, sınırsız çay",
+   "price": 1450,
+   "image": "assets/photos/serpme.jpg",
+   "tags": [
+    "Paylaşmalık"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 1
+  },
+  {
+   "id": "p3",
+   "categoryId": "kahvalti",
+   "name": "Menemen",
+   "desc": "Domates, biber ve köy yumurtası; isteğe göre soğanlı",
+   "price": 320,
+   "image": "assets/photos/menemen.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 2
+  },
+  {
+   "id": "p4",
+   "categoryId": "kahvalti",
+   "name": "Sucuklu Yumurta",
+   "desc": "Bakır sahanda kasap sucuk ve iki yumurta",
+   "price": 340,
+   "image": "assets/photos/sucuk.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 3
+  },
+  {
+   "id": "p5",
+   "categoryId": "kahvalti",
+   "name": "Peynirli Omlet",
+   "desc": "Üç yumurta, kaşar ve beyaz peynir, yeşillik",
+   "price": 290,
+   "image": "assets/photos/omlet.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 4
+  },
+  {
+   "id": "p6",
+   "categoryId": "baslangic",
+   "name": "Mercimek Çorbası",
+   "desc": "Limon ve kıtır ekmek ile",
+   "price": 220,
+   "image": "assets/photos/corba.jpg",
+   "tags": [
+    "Vegan"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 5
+  },
+  {
+   "id": "p7",
+   "categoryId": "baslangic",
+   "name": "Peynirli Kol Böreği",
+   "desc": "Ev açması yufka, beyaz peynir ve maydanoz; 2 dilim",
+   "price": 240,
+   "image": "assets/photos/borek.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 6
+  },
+  {
+   "id": "p8",
+   "categoryId": "baslangic",
+   "name": "Çıtır Patates",
+   "desc": "Baharatlı ev kesim patates, ketçap ve mayonez",
+   "price": 210,
+   "image": "assets/photos/patates.jpg",
+   "tags": [
+    "Vegan"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 7
+  },
+  {
+   "id": "p9",
+   "categoryId": "baslangic",
+   "name": "Paylaşmalık Atıştırma Tabağı",
+   "desc": "Soğan halkası, çıtır tavuk, patates ve soslar",
+   "price": 520,
+   "image": "assets/photos/atistirma.jpg",
+   "tags": [
+    "Paylaşmalık"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 8
+  },
+  {
+   "id": "p10",
+   "categoryId": "salata",
+   "name": "Green Light Salata",
+   "desc": "Roka, kıvırcık, keçi peyniri, ceviz, nar ve narenciye sos",
+   "price": 380,
+   "image": "assets/photos/keci.jpg",
+   "tags": [
+    "Vejetaryen",
+    "Yeni"
+   ],
+   "featured": true,
+   "active": true,
+   "order": 9
+  },
+  {
+   "id": "p11",
+   "categoryId": "salata",
+   "name": "Tavuklu Sezar",
+   "desc": "Izgara tavuk, marul, parmesan, kruton ve sezar sos",
+   "price": 420,
+   "image": "assets/photos/sezar.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 10
+  },
+  {
+   "id": "p12",
+   "categoryId": "salata",
+   "name": "Akdeniz Salatası",
+   "desc": "Domates, salatalık, biber, zeytin, beyaz peynir, zeytinyağı",
+   "price": 340,
+   "image": "assets/photos/akdeniz.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 11
+  },
+  {
+   "id": "p13",
+   "categoryId": "ana",
+   "name": "Izgara Köfte",
+   "desc": "Kasap köfte, közlenmiş biber, pilav ve patates",
+   "price": 520,
+   "image": "assets/photos/kofte.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 12
+  },
+  {
+   "id": "p14",
+   "categoryId": "ana",
+   "name": "Dana Bonfile",
+   "desc": "200 g, demi-glace sos, fırın patates ve sotelenmiş sebze",
+   "price": 980,
+   "image": "assets/photos/bonfile.jpg",
+   "tags": [
+    "Şefin imzası"
+   ],
+   "featured": true,
+   "active": true,
+   "order": 13
+  },
+  {
+   "id": "p15",
+   "categoryId": "ana",
+   "name": "Tavuk Şiş",
+   "desc": "Marine edilmiş tavuk göğsü, bulgur pilavı ve közde sebze",
+   "price": 480,
+   "image": "assets/photos/sis.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 14
+  },
+  {
+   "id": "p16",
+   "categoryId": "ana",
+   "name": "Izgara Levrek",
+   "desc": "Roka, kırmızı soğan ve limon eşliğinde",
+   "price": 690,
+   "image": "assets/photos/levrek.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 15
+  },
+  {
+   "id": "p17",
+   "categoryId": "ana",
+   "name": "Kremalı Mantarlı Tavuk",
+   "desc": "Tavuk sote, mantar, krema sos ve pilav",
+   "price": 490,
+   "image": "assets/photos/mantarli.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 16
+  },
+  {
+   "id": "p18",
+   "categoryId": "makarna",
+   "name": "Fettuccine Alfredo",
+   "desc": "Tavuk, mantar, krema ve parmesan",
+   "price": 420,
+   "image": "assets/photos/alfredo.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 17
+  },
+  {
+   "id": "p19",
+   "categoryId": "makarna",
+   "name": "Penne Arrabbiata",
+   "desc": "Acılı domates sos, sarımsak ve fesleğen",
+   "price": 360,
+   "image": "assets/photos/arrabbiata.jpg",
+   "tags": [
+    "Vegan",
+    "Acı"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 18
+  },
+  {
+   "id": "p20",
+   "categoryId": "makarna",
+   "name": "Karidesli Linguine",
+   "desc": "Tereyağında karides, limon kabuğu ve maydanoz",
+   "price": 560,
+   "image": "assets/photos/karides.jpg",
+   "tags": [
+    "Şefin imzası"
+   ],
+   "featured": true,
+   "active": true,
+   "order": 19
+  },
+  {
+   "id": "p21",
+   "categoryId": "makarna",
+   "name": "Pesto Penne",
+   "desc": "Fesleğen pesto, çam fıstığı ve parmesan",
+   "price": 390,
+   "image": "assets/photos/pesto.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 20
+  },
+  {
+   "id": "p22",
+   "categoryId": "pizza",
+   "name": "Margherita",
+   "desc": "Domates sos, mozzarella ve taze fesleğen",
+   "price": 410,
+   "image": "assets/photos/margherita.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 21
+  },
+  {
+   "id": "p23",
+   "categoryId": "pizza",
+   "name": "Karışık Pizza",
+   "desc": "Sucuk, salam, mantar, biber, zeytin ve mozzarella",
+   "price": 480,
+   "image": "assets/photos/karisik.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 22
+  },
+  {
+   "id": "p24",
+   "categoryId": "pizza",
+   "name": "Dört Peynirli",
+   "desc": "Mozzarella, cheddar, parmesan ve rokfor",
+   "price": 470,
+   "image": "assets/photos/dortpeynir.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 23
+  },
+  {
+   "id": "p25",
+   "categoryId": "burger",
+   "name": "Klasik Burger",
+   "desc": "150 g dana köfte, marul, domates, turşu ve özel sos; patates ile",
+   "price": 450,
+   "image": "assets/photos/klasikb.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 24
+  },
+  {
+   "id": "p26",
+   "categoryId": "burger",
+   "name": "Cheddar Burger",
+   "desc": "Çift cheddar, karamelize soğan; patates ile",
+   "price": 490,
+   "image": "assets/photos/cheddar.jpg",
+   "tags": [],
+   "featured": true,
+   "active": true,
+   "order": 25
+  },
+  {
+   "id": "p27",
+   "categoryId": "burger",
+   "name": "Mantarlı Trüf Burger",
+   "desc": "Sote mantar, trüf mayonez, İsviçre peyniri; patates ile",
+   "price": 540,
+   "image": "assets/photos/mantarb.jpg",
+   "tags": [
+    "Yeni"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 26
+  },
+  {
+   "id": "p28",
+   "categoryId": "burger",
+   "name": "Çıtır Tavuk Burger",
+   "desc": "Çıtır tavuk göğsü, coleslaw ve acı mayonez; patates ile",
+   "price": 420,
+   "image": "assets/photos/tavukb.jpg",
+   "tags": [
+    "Acı"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 27
+  },
+  {
+   "id": "p29",
+   "categoryId": "tatli",
+   "name": "Limonlu Cheesecake",
+   "desc": "Ev yapımı, limon sos ve taze meyve",
+   "price": 280,
+   "image": "assets/photos/cheesecake.jpg",
+   "tags": [],
+   "featured": true,
+   "active": true,
+   "order": 28
+  },
+  {
+   "id": "p30",
+   "categoryId": "tatli",
+   "name": "Sufle",
+   "desc": "Akışkan bitter çikolata, vanilyalı dondurma ile",
+   "price": 260,
+   "image": "assets/photos/sufle.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 29
+  },
+  {
+   "id": "p31",
+   "categoryId": "tatli",
+   "name": "Tiramisu",
+   "desc": "Mascarpone, kakao ve espresso",
+   "price": 270,
+   "image": "assets/photos/tiramisu.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 30
+  },
+  {
+   "id": "p32",
+   "categoryId": "tatli",
+   "name": "Dondurma (3 top)",
+   "desc": "Vanilya, çilek ve çikolata",
+   "price": 190,
+   "image": "assets/photos/dondurma.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 31
+  },
+  {
+   "id": "p33",
+   "categoryId": "sicak",
+   "name": "Çay",
+   "desc": "İnce belli bardakta",
+   "price": 45,
+   "image": "assets/photos/cay.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 32
+  },
+  {
+   "id": "p34",
+   "categoryId": "sicak",
+   "name": "Fincan Çay",
+   "desc": "Büyük boy demlik çay",
+   "price": 70,
+   "image": "assets/photos/fincancay.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 33
+  },
+  {
+   "id": "p35",
+   "categoryId": "sicak",
+   "name": "Americano",
+   "desc": "Çift shot espresso ve sıcak su",
+   "price": 140,
+   "image": "assets/photos/americano.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 34
+  },
+  {
+   "id": "p36",
+   "categoryId": "sicak",
+   "name": "Caffè Latte",
+   "desc": "Espresso ve buharla ısıtılmış süt",
+   "price": 160,
+   "image": "assets/photos/latte.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 35
+  },
+  {
+   "id": "p37",
+   "categoryId": "sicak",
+   "name": "Cappuccino",
+   "desc": "Espresso, süt ve yoğun köpük",
+   "price": 160,
+   "image": "assets/photos/cappuccino.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 36
+  },
+  {
+   "id": "p38",
+   "categoryId": "sicak",
+   "name": "Sıcak Çikolata",
+   "desc": "Bitter çikolata ve marshmallow",
+   "price": 170,
+   "image": "assets/photos/sicakcik.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 37
+  },
+  {
+   "id": "p39",
+   "categoryId": "sicak",
+   "name": "Bitki Çayı",
+   "desc": "Ihlamur, adaçayı veya kış çayı",
+   "price": 110,
+   "image": "assets/photos/bitki.jpg",
+   "tags": [
+    "Vegan"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 38
+  },
+  {
+   "id": "p40",
+   "categoryId": "soguk",
+   "name": "Ev Yapımı Limonata",
+   "desc": "Taze sıkım limon ve nane",
+   "price": 150,
+   "image": "assets/photos/limonata.jpg",
+   "tags": [
+    "Vegan"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 39
+  },
+  {
+   "id": "p41",
+   "categoryId": "soguk",
+   "name": "Çilekli Limonata",
+   "desc": "Çilek püresi, limon ve soda",
+   "price": 170,
+   "image": "assets/photos/cilekli.jpg",
+   "tags": [
+    "Vegan"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 40
+  },
+  {
+   "id": "p42",
+   "categoryId": "soguk",
+   "name": "Taze Portakal Suyu",
+   "desc": "Günlük sıkım, 330 ml",
+   "price": 160,
+   "image": "assets/photos/portakal.jpg",
+   "tags": [
+    "Vegan"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 41
+  },
+  {
+   "id": "p43",
+   "categoryId": "soguk",
+   "name": "Ice Latte",
+   "desc": "Espresso, soğuk süt ve buz",
+   "price": 175,
+   "image": "assets/photos/icelatte.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 42
+  },
+  {
+   "id": "p44",
+   "categoryId": "soguk",
+   "name": "Ayran",
+   "desc": "Köpüklü, 300 ml",
+   "price": 70,
+   "image": "assets/photos/ayran.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 43
+  },
+  {
+   "id": "p45",
+   "categoryId": "soguk",
+   "name": "Su",
+   "desc": "500 ml",
+   "price": 40,
+   "image": "assets/photos/su.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 44
+  },
+  {
+   "id": "p46",
+   "categoryId": "soguk",
+   "name": "Maden Suyu",
+   "desc": "Sade veya meyveli",
+   "price": 60,
+   "image": "assets/photos/soda.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 45
+  },
+  {
+   "id": "p47",
+   "categoryId": "mocktail",
+   "name": "Green Light Mojito",
+   "desc": "Lime, taze nane, elma suyu ve soda (alkolsüz)",
+   "price": 220,
+   "image": "assets/photos/mojito.jpg",
+   "tags": [
+    "Yeni"
+   ],
+   "featured": true,
+   "active": true,
+   "order": 46
+  },
+  {
+   "id": "p48",
+   "categoryId": "mocktail",
+   "name": "Passion Fresh",
+   "desc": "Çarkıfelek, portakal ve vanilya şurubu",
+   "price": 230,
+   "image": "assets/photos/passion.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 47
+  },
+  {
+   "id": "p49",
+   "categoryId": "mocktail",
+   "name": "Berry Breeze",
+   "desc": "Orman meyveleri, limon ve tonik",
+   "price": 230,
+   "image": "assets/photos/berry.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 48
+  },
+  {
+   "id": "p50",
+   "categoryId": "mocktail",
+   "name": "Çilekli Milkshake",
+   "desc": "Dondurma, süt ve çilek",
+   "price": 210,
+   "image": "assets/photos/milkshake.jpg",
+   "tags": [],
+   "featured": false,
+   "active": true,
+   "order": 49
+  },
+  {
+   "id": "p51",
+   "categoryId": "mocktail",
+   "name": "Muzlu Smoothie",
+   "desc": "Muz, yoğurt, bal ve yulaf",
+   "price": 195,
+   "image": "assets/photos/smoothie.jpg",
+   "tags": [
+    "Vejetaryen"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 50
+  },
+  {
+   "id": "p52",
+   "categoryId": "nargile",
+   "name": "Klasik Nargile",
+   "desc": "Elma, nane, üzüm veya şeftali aroması",
+   "price": 450,
+   "image": "assets/photos/nargile.jpg",
+   "tags": [
+    "18+"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 51
+  },
+  {
+   "id": "p53",
+   "categoryId": "nargile",
+   "name": "Premium Nargile",
+   "desc": "Özel karışım aromalar, buzlu hortum",
+   "price": 600,
+   "image": "assets/photos/premium.jpg",
+   "tags": [
+    "18+"
+   ],
+   "featured": true,
+   "active": true,
+   "order": 52
+  },
+  {
+   "id": "p54",
+   "categoryId": "nargile",
+   "name": "Meyveli Lüle",
+   "desc": "Mevsim meyvesinden hazırlanan lüle (ek ücret)",
+   "price": 150,
+   "image": "assets/photos/lule.jpg",
+   "tags": [
+    "18+"
+   ],
+   "featured": false,
+   "active": true,
+   "order": 53
+  }
+ ],
+ "updatedAt": "2026-11-29T15:35:15.322Z"
+}

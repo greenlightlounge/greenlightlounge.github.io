@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Menü Yönetimi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath d=%27M32 2l26 15v30L32 62 6 47V17Z%27 fill=%27%231f6b5a%27 stroke=%27%23d9b36a%27 stroke-width=%274%27/%3E%3Cpath d=%27M32 44c-9-4-12-12-8-20 5 3 8 8 8 14 0-6 3-11 8-14 4 8 1 16-8 20Z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, net bir iş aracı.  IDEA: işletmenin kendi menü defteri.
+   PICTURE: canlı ürün listesi, küçük görseller ve anında kaydedilen fiyatlar.
+   COLOUR and TYPE: marka yeşili kenar çubuğu, altın vurgu; Manrope arayüz, Marcellus başlık.
+   LAYOUT: masaüstünde kenar menü + içerik; telefonda üst sekmeler ve kart listeler. */
+:root{color-scheme:light;--main:#1f6b5a;--acc:#d9b36a;
+ --bg:#f3f6f4;--card:#fff;--ink:#15211d;--mut:#5e6f69;
+ --line:#dde6e1;--soft:#eef5f1;--red:#c3392b;--mainInk:var(--main)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{margin:0;font-weight:400;font-family:Marcellus,Georgia,serif;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.p{background:var(--main);border-color:var(--main);color:#fff}
+.btn.d{color:var(--red)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:inline-grid;place-items:center;font-size:16px;flex:none}
+.ib:disabled{opacity:.35;cursor:default}
+.ib.d{color:var(--red)}
+input[type=text],input[type=password],input[type=number],input[type=search],select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px}
+textarea{min-height:88px;resize:vertical}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:14px}
+label.f>span{display:block;margin-bottom:6px}
+label.f small{font-weight:500;color:var(--mut)}
+.mut{color:var(--mut)}
+
+/* Giriş */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg)}
+.lc{background:var(--card);border-radius:24px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(20,40,34,.12);border:1px solid var(--line)}
+.lc .lg{width:64px;height:64px;margin:0 auto 12px}
+.lc h1{text-align:center;font-size:30px}
+.lc p{text-align:center;color:var(--mut);margin:6px 0 22px}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin:-4px 0 10px}
+.note{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mut);margin-top:14px}
+
+/* Düzen */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:#fff;color:var(--ink);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.sb{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.sb .lg{width:40px;height:40px;flex:none}
+.sb b{font:20px Marcellus,serif;display:block;color:var(--main)}.sb small{color:var(--mut);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);text-align:left;padding:11px 12px;border-radius:12px;font-weight:600;opacity:.85;min-height:44px}
+.nav button:hover{background:var(--soft);opacity:1}
+.nav button.on{background:var(--soft);color:var(--main);opacity:1;box-shadow:inset 3px 0 0 var(--main)}
+.nav svg{width:18px;height:18px;flex:none}
+.sfoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.sfoot a,.sfoot button{color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:12px;min-height:42px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none}
+.main{padding:24px clamp(16px,3vw,36px) 60px;background:var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top h2{font-size:32px}
+.pill{font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;background:var(--soft);color:var(--mainInk);border:1px solid var(--line)}
+.pill.demo{background:#fff4d6;color:#7a5a12;border-color:#ecd9a4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card+.card{margin-top:16px}
+.card h3{font-size:22px;margin-bottom:14px}
+
+/* Genel bakış */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:34px;font-weight:800;color:var(--mainInk);line-height:1.1}
+.stat span{color:var(--mut);font-weight:600;font-size:14px}
+.qa{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Liste */
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 200px 160px auto;gap:10px;margin-bottom:14px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 130px auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.row.off{opacity:.6}
+.th{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.nm b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm span{font-size:13px;color:var(--mut)}
+.nm .tg{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--soft);color:var(--mainInk);margin:3px 4px 0 0}
+.pr{position:relative}
+.pr input{padding-right:30px;text-align:right;font-weight:800}
+.pr i{position:absolute;right:11px;top:11px;font-style:normal;color:var(--mut)}
+.tg2{display:flex;gap:10px;align-items:center}
+.acts{display:flex;gap:6px}
+.sw{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;min-height:40px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:.2s;flex:none}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw input:checked+i{background:var(--main)}.sw input:checked+i::after{left:19px}
+.sw input:focus-visible+i{outline:3px solid var(--acc);outline-offset:2px}
+.star{border:1px solid var(--line);background:var(--card);border-radius:10px;height:40px;padding:0 10px;font-weight:700;font-size:13px;color:var(--mut);white-space:nowrap}
+.star.on{background:var(--acc);border-color:var(--acc);color:#2a2210}
+.empty{text-align:center;padding:40px 16px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:16px}
+.crow{grid-template-columns:64px minmax(0,1fr) auto auto}
+
+/* Form */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.colors{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.colors input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:4px}
+.pre{display:flex;gap:6px;flex-wrap:wrap}
+.pre button{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.logoBox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logoBox .lp{width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--soft)}
+.logoBox .lp img,.logoBox .lp svg{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Modal */
+.ov{position:fixed;inset:0;background:rgba(4,14,11,.6);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.md{background:var(--bg);border-radius:22px;width:100%;max-width:760px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+.md.sm{max-width:420px}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.mh h3{font-size:24px}
+.mb{padding:20px;overflow:auto}
+.mf{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);background:var(--card)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px}
+.prev{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--soft);margin-bottom:10px}
+.prev img{width:100%;height:100%;object-fit:cover;display:block}
+.ipick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:260px;overflow:auto;padding:2px}
+.arts button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:none}
+.arts button.on{border-color:var(--main)}
+.arts img{width:100%;height:100%;display:block;object-fit:cover}
+.tagset{display:flex;gap:6px;flex-wrap:wrap}
+.tagset button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;font-size:13px}
+.tagset button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.toggles{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+
+/* Bildirim */
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-30px);opacity:0;z-index:80;background:#13211d;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;display:flex;gap:14px;align-items:center;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.toast.e{background:#8c2a20}
+.toast button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;min-height:34px;padding:0 10px;font-weight:700}
+pre.code{background:var(--soft);border-radius:12px;padding:12px;max-height:220px;overflow:auto;font-size:12px;white-space:pre-wrap;word-break:break-all}
+
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .side{position:sticky;top:0;z-index:20;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+ .sb{padding:0;flex:1}.sb .lg{width:34px;height:34px}.sb b{font-size:18px}
+ .sfoot{margin:0;flex-direction:row}.sfoot a,.sfoot button{min-height:38px;padding:0 10px;font-size:13px}
+ .nav{order:3;flex-direction:row;overflow-x:auto;width:100%;scrollbar-width:none;gap:4px}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:none;padding:8px 12px;min-height:40px}
+ .nav button.on{box-shadow:none}
+ .nav svg{display:none}
+ .bar{grid-template-columns:1fr 1fr}.bar .s{grid-column:1/-1}.bar .btn{grid-column:1/-1}
+ .fgrid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .main{padding:16px 12px 60px}.top h2{font-size:26px}
+ .row{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}
+ .th{width:56px;height:56px}
+ .row .pr{grid-column:2/3;grid-row:2}
+ .row .tg2{grid-column:3/4;grid-row:2;justify-self:end}
+ .row .acts{grid-column:1/-1;grid-row:3;justify-content:flex-end;border-top:1px solid var(--line);padding-top:8px}
+ .row.crow .tg2{grid-column:3;grid-row:1}
+ .row.crow .acts{grid-row:2}
+ .grid2{grid-template-columns:1fr}
+ .nm b{white-space:normal;overflow:visible}
+ .md{border-radius:20px 20px 0 0;max-height:96vh}.ov{padding:0;align-items:end}
+ .arts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sw span.l{display:none}
+}
+</style>
+</head>
+<body>
+
+<section class="login" id="login" hidden>
+  <form class="lc" id="lf" autocomplete="on">
+    <div class="lg" id="lLogo"></div>
+    <h1 id="lTitle">Yönetim Paneli</h1>
+    <p id="lText">Menünüzü yönetmek için giriş yapın.</p>
+    <label class="f"><span id="pwL">Şifre</span><input type="password" id="pw" autocomplete="current-password" required></label>
+    <label class="f" id="pw2w" hidden><span>Şifre (tekrar)</span><input type="password" id="pw2" autocomplete="new-password"></label>
+    <div class="err" id="lErr" role="alert"></div>
+    <button class="btn p" style="width:100%" id="lBtn">Giriş yap</button>
+    <div class="note" id="lNote" hidden></div>
+    <p style="margin:16px 0 0"><a href="index.html" class="mut">← Menüye dön</a></p>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="sb"><div class="lg" id="sLogo"></div><div><b id="sName">Green Light</b><small>Menü yönetimi</small></div></div>
+    <nav class="nav" id="nav">
+      <button data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Genel bakış</button>
+      <button data-v="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Ürünler</button>
+      <button data-v="cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7Z"/></svg>Kategoriler</button>
+      <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V10l8-6 8 6v11h-5v-6H9v6Z"/></svg>İşletme bilgileri</button>
+      <button data-v="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Yedekleme</button>
+      <button data-v="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Hesap</button>
+    </nav>
+    <div class="sfoot"><a href="index.html" target="_blank" rel="noopener">Menüyü aç ↗</a><button id="out">Çıkış</button></div>
+  </aside>
+  <main class="main">
+    <div class="top"><h2 id="vTitle">Genel bakış</h2><span class="pill" id="mode"></span></div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="tMsg"></span><button id="tUndo" hidden>Geri al</button></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+
+<script src="assets/photos.js"></script>
+<script src="assets/seed.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const { esc, price, norm } = U;
+const TAGS = ["Vejetaryen", "Vegan", "Glutensiz", "Acı", "Yeni", "Şefin imzası", "Paylaşmalık", "18+"];
+const TITLES = { dash: "Genel bakış", products: "Ürünler", cats: "Kategoriler", settings: "İşletme bilgileri", backup: "Yedekleme", account: "Hesap" };
+let D, view = "dash", pf = { q: "", cat: "", st: "" };
+
+/* ---------- Yardımcılar ---------- */
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "kategori";
+const catName = id => D.categories.find(c => c.id === id)?.name || "Kategorisiz";
+const sortO = a => a.sort((x, y) => (x.order || 0) - (y.order || 0));
+const thumb = v => `<img src="${esc(Photos.src(v))}" alt="">`;
+const brandLogo = () => D.settings.logo ? `<img src="${esc(Photos.src(D.settings.logo))}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px">` : U.logo(U.color(D.settings.colorMain, "#1f6b5a"), U.color(D.settings.colorAccent, "#d9b36a"));
+
+let tT, undoSnap = null;
+function toast(msg, err, undo) {
+  $("#tMsg").textContent = msg; $("#toast").classList.toggle("e", !!err); $("#toast").classList.add("on");
+  undoSnap = undo || null; $("#tUndo").hidden = !undo;
+  clearTimeout(tT); tT = setTimeout(() => { $("#toast").classList.remove("on"); undoSnap = null; }, undo ? 7000 : 2600);
+}
+$("#tUndo").onclick = async () => { if (!undoSnap) return; D = undoSnap; undoSnap = null; $("#toast").classList.remove("on"); await commit("Geri alındı"); };
+
+async function commit(msg, undo) {
+  try { await Store.save(D); toast(msg || "Kaydedildi", false, undo); }
+  catch (e) { toast(e.message, true); if (/Oturum/.test(e.message)) setTimeout(() => location.reload(), 1500); }
+  render();
+}
+
+function modal(html, small) { $("#md").className = "md" + (small ? " sm" : ""); $("#md").innerHTML = html; $("#ov").classList.add("on"); document.body.style.overflow = "hidden"; setTimeout(() => $("#md input:not([type=file]),#md button")?.focus(), 30); }
+function closeModal() { $("#ov").classList.remove("on"); $("#md").innerHTML = ""; document.body.style.overflow = ""; }
+$("#ov").addEventListener("mousedown", e => { if (e.target.id === "ov") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#ov").classList.contains("on")) closeModal(); });
+
+function ask(title, text, ok = "Sil") {
+  return new Promise(res => {
+    modal(`<div class="mh"><h3>${esc(title)}</h3></div><div class="mb"><p style="margin:0">${esc(text)}</p></div>
+      <div class="mf"><button class="btn" id="aNo">Vazgeç</button><button class="btn p" id="aOk" style="background:var(--red);border-color:var(--red)">${esc(ok)}</button></div>`, true);
+    $("#aNo").onclick = () => { closeModal(); res(false); };
+    $("#aOk").onclick = () => { closeModal(); res(true); };
+  });
+}
+
+let fileCb = null;
+$("#file").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f || !fileCb) return;
+  const cb = fileCb; fileCb = null;
+  toast("Görsel yükleniyor…");
+  try { cb(await Store.uploadImage(f)); toast("Görsel eklendi"); } catch (err) { toast(err.message, true); }
+});
+const pickFile = cb => { fileCb = cb; $("#file").click(); };
+
+/* Görsel seçici: kendi fotoğrafını yükle ya da hazır gerçek fotoğraflardan seç */
+function imagePicker(box, value, onChange) {
+  let v = value || "", showLib = false;
+  const draw = () => {
+    box.innerHTML = `<div class="prev">${thumb(v)}</div>
+      <div class="ipick"><button type="button" class="btn sm" data-a="up">📷 Fotoğraf yükle</button><button type="button" class="btn sm" data-a="lib">${showLib ? "Galeriyi kapat" : "Hazır fotoğraflar"}</button>${v ? `<button type="button" class="btn sm" data-a="rm">Kaldır</button>` : ""}</div>
+      ${showLib ? `<div class="arts">${Photos.KEYS.map(k => `<button type="button" class="${Photos.path(k) === v ? "on" : ""}" data-k="${k}" title="${esc(Photos.LIST[k])}"><img src="${Photos.path(k)}" alt="${esc(Photos.LIST[k])}" loading="lazy"></button>`).join("")}</div>` : ""}`;
+  };
+  box.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.a === "up") return pickFile(url => { v = url; showLib = false; draw(); onChange(v); });
+    if (b.dataset.a === "lib") { showLib = !showLib; return draw(); }
+    if (b.dataset.a === "rm") { v = ""; draw(); return onChange(v); }
+    if (b.dataset.k) { v = Photos.path(b.dataset.k); draw(); onChange(v); }
+  };
+  draw();
+}
+
+/* ---------- Görünümler ---------- */
+function render() {
+  $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  $("#vTitle").textContent = TITLES[view];
+  $("#sName").textContent = D.settings.name || "Menü"; $("#sLogo").innerHTML = brandLogo();
+  ({ dash, products, cats, settings, backup, account })[view]();
+}
+
+function dash() {
+  const P = D.products, on = P.filter(p => p.active !== false).length;
+  $("#view").innerHTML = `<div class="stats">
+    <div class="stat"><b>${P.length}</b><span>Toplam ürün</span></div>
+    <div class="stat"><b>${on}</b><span>Menüde yayında</span></div>
+    <div class="stat"><b>${D.categories.length}</b><span>Kategori</span></div>
+    <div class="stat"><b>${P.filter(p => p.featured).length}</b><span>Şefin önerisi</span></div></div>
+    <div class="card"><h3>Hızlı işlemler</h3><div class="qa">
+      <button class="btn p" id="qP">+ Yeni ürün</button><button class="btn" id="qC">+ Yeni kategori</button>
+      <button class="btn" data-go="settings">Duyuruyu düzenle</button><a class="btn" href="index.html" target="_blank" rel="noopener">Menüyü önizle ↗</a></div></div>
+    <div class="card"><h3>Gizli ürünler</h3>${P.filter(p => p.active === false).length ? `<div class="rows">${P.filter(p => p.active === false).map(p => `<div class="row crow off"><div class="th">${thumb(p.image)}</div><div class="nm"><b>${esc(p.name)}</b><span>${esc(catName(p.categoryId))}</span></div><span></span><div class="acts"><button class="btn sm" data-show="${esc(p.id)}">Yayına al</button></div></div>`).join("")}</div>` : `<p class="mut" style="margin:0">Tüm ürünler menüde görünüyor. Tükenen bir ürünü “Ürünler” sayfasından tek dokunuşla gizleyebilirsiniz.</p>`}</div>`;
+  $("#qP").onclick = () => editProduct(); $("#qC").onclick = () => editCat();
+}
+
+function products() {
+  const nq = norm(pf.q);
+  const cats = sortO([...D.categories]);
+  let list = D.products.filter(p => (!pf.cat || p.categoryId === pf.cat) && (!pf.st || (pf.st === "on" ? p.active !== false : pf.st === "off" ? p.active === false : p.featured)) && (!nq || norm(p.name + " " + p.desc).includes(nq)));
+  const corder = Object.fromEntries(cats.map((c, i) => [c.id, i]));
+  list.sort((a, b) => (corder[a.categoryId] ?? 99) - (corder[b.categoryId] ?? 99) || (a.order || 0) - (b.order || 0));
+  $("#view").innerHTML = `<div class="bar">
+    <input class="s" type="search" id="pq" placeholder="Ürün ara…" value="${esc(pf.q)}" aria-label="Ürün ara">
+    <select id="pc" aria-label="Kategori"><option value="">Tüm kategoriler</option>${cats.map(c => `<option value="${esc(c.id)}" ${pf.cat === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+    <select id="ps" aria-label="Durum"><option value="">Tüm durumlar</option><option value="on" ${pf.st === "on" ? "selected" : ""}>Yayında</option><option value="off" ${pf.st === "off" ? "selected" : ""}>Gizli</option><option value="f" ${pf.st === "f" ? "selected" : ""}>Öneriler</option></select>
+    <button class="btn p" id="addP">+ Yeni ürün</button></div>
+    <p class="mut" style="margin:0 0 10px;font-size:14px">${list.length} ürün · Fiyatı değiştirip Enter'a basınca hemen kaydedilir.</p>
+    ${list.length ? `<div class="rows">${list.map(p => {
+      const sib = sortO(D.products.filter(x => x.categoryId === p.categoryId)), i = sib.indexOf(p);
+      return `<div class="row ${p.active === false ? "off" : ""}" data-p="${esc(p.id)}">
+      <div class="th">${thumb(p.image)}</div>
+      <div class="nm"><b>${esc(p.name)}</b><span>${esc(catName(p.categoryId))}</span>${(p.tags || []).length ? `<br>${p.tags.map(t => `<span class="tg">${esc(t)}</span>`).join("")}` : ""}</div>
+      <label class="pr"><input type="number" min="0" step="0.5" value="${esc(p.price)}" data-price aria-label="${esc(p.name)} fiyatı"><i>${esc(D.settings.currency || "₺")}</i></label>
+      <div class="tg2"><label class="sw" title="Menüde göster"><input type="checkbox" data-act ${p.active !== false ? "checked" : ""}><i></i><span class="l">Yayında</span></label>
+        <button class="star ${p.featured ? "on" : ""}" data-feat aria-pressed="${!!p.featured}" title="Şefin önerisi">★<span class="l"> Öneri</span></button></div>
+      <div class="acts"><button class="ib" data-mv="-1" ${i <= 0 ? "disabled" : ""} aria-label="Yukarı taşı">↑</button><button class="ib" data-mv="1" ${i >= sib.length - 1 ? "disabled" : ""} aria-label="Aşağı taşı">↓</button>
+        <button class="btn sm" data-ed>Düzenle</button><button class="ib d" data-del aria-label="Sil">🗑</button></div></div>`;
+    }).join("")}</div>` : `<div class="empty">${D.products.length ? "Filtreye uyan ürün yok." : "Henüz ürün eklenmedi."}<br><br><button class="btn p" id="addP2">+ Yeni ürün ekle</button></div>`}`;
+  $("#pq").oninput = e => { pf.q = e.target.value; const pos = e.target.selectionStart; products(); const n = $("#pq"); n.focus(); n.setSelectionRange(pos, pos); };
+  $("#pc").onchange = e => { pf.cat = e.target.value; products(); };
+  $("#ps").onchange = e => { pf.st = e.target.value; products(); };
+  $("#addP").onclick = () => editProduct(null, pf.cat);
+  $("#addP2") && ($("#addP2").onclick = () => editProduct(null, pf.cat));
+}
+
+function cats() {
+  const list = sortO([...D.categories]);
+  $("#view").innerHTML = `<div class="top" style="margin-top:-8px"><p class="mut" style="margin:0">Sıralama menüdeki sırayı belirler. Gizlenen kategori ve ürünleri müşteriler görmez.</p><button class="btn p" id="addC">+ Yeni kategori</button></div>
+    ${list.length ? `<div class="rows">${list.map((c, i) => `<div class="row crow ${c.active === false ? "off" : ""}" data-c="${esc(c.id)}">
+      <div class="th">${thumb(c.image)}</div>
+      <div class="nm"><b>${esc(c.name)}</b><span>${D.products.filter(p => p.categoryId === c.id).length} ürün</span></div>
+      <div class="tg2"><label class="sw"><input type="checkbox" data-cact ${c.active !== false ? "checked" : ""}><i></i><span class="l">Yayında</span></label></div>
+      <div class="acts"><button class="ib" data-cmv="-1" ${i === 0 ? "disabled" : ""} aria-label="Yukarı taşı">↑</button><button class="ib" data-cmv="1" ${i === list.length - 1 ? "disabled" : ""} aria-label="Aşağı taşı">↓</button>
+        <button class="btn sm" data-ced>Düzenle</button><button class="btn sm" data-cpr>Ürünler</button><button class="ib d" data-cdel aria-label="Sil">🗑</button></div></div>`).join("")}</div>`
+      : `<div class="empty">Henüz kategori yok.</div>`}`;
+  $("#addC").onclick = () => editCat();
+}
+
+function settings() {
+  const s = D.settings;
+  const f = (k, label, ph = "", area) => `<label class="f"><span>${label}</span>${area ? `<textarea data-s="${k}" placeholder="${esc(ph)}">${esc(s[k])}</textarea>` : `<input type="text" data-s="${k}" value="${esc(s[k])}" placeholder="${esc(ph)}">`}</label>`;
+  const PRE = [["#1f6b5a", "#d9b36a"], ["#2f8f78", "#f2c41d"], ["#16324f", "#e8b04a"], ["#5a2a2a", "#e6c08a"], ["#2b2b2b", "#c9a24a"], ["#3d5a2a", "#e3b27a"]];
+  $("#view").innerHTML = `<form id="sf">
+    <div class="card"><h3>Marka</h3><div class="grid2">${f("name", "İşletme adı")}${f("subtitle", "Alt başlık", "Lounge · Bistro · Cafe")}</div>
+      <label class="f"><span>Logo <small>(kare görsel önerilir)</small></span></label>
+      <div class="logoBox"><div class="lp" id="lp">${brandLogo()}</div><button type="button" class="btn sm" id="lUp">Logo yükle</button><button type="button" class="btn sm" id="lRm" ${s.logo ? "" : "hidden"}>Varsayılan logoya dön</button></div>
+      <label class="f" style="margin-top:18px"><span>Renkler</span></label>
+      <div class="colors"><label class="mut">Ana renk <input type="color" id="cM" value="${esc(U.color(s.colorMain, "#1f6b5a"))}"></label><label class="mut">Vurgu <input type="color" id="cA" value="${esc(U.color(s.colorAccent, "#d9b36a"))}"></label>
+        <div class="pre">${PRE.map(([m, a]) => `<button type="button" data-m="${m}" data-a="${a}" style="background:linear-gradient(135deg,${m} 50%,${a} 50%)" aria-label="Hazır renk"></button>`).join("")}</div></div></div>
+    <div class="card"><h3>Karşılama alanı</h3>${f("heroLabel", "Küçük etiket", "Hoş geldiniz")}${f("heroTitle", "Büyük başlık")}${f("heroText", "Açıklama", "", 1)}${f("announcement", "Duyuru şeridi <small>(boş bırakırsanız gizlenir)</small>", "Örn. Bu akşam canlı müzik var!")}</div>
+    <div class="card"><h3>İletişim</h3><div class="grid2">${f("phone", "Telefon")}${f("instagram", "Instagram kullanıcı adı", "kullaniciadi")}</div>${f("address", "Adres", "", 1)}<div class="grid2">${f("hours", "Çalışma saatleri", "Her gün 08:00 – 02:00", 1)}${f("wifi", "Wi-Fi bilgisi", "Ağ adı / şifre", 1)}</div></div>
+    <div class="card"><h3>Diğer</h3><div class="grid2">${f("currency", "Para birimi simgesi", "₺")}<span></span></div>${f("footerNote", "Alt bilgi notu", "", 1)}</div>
+    <div class="card" style="position:sticky;bottom:12px;display:flex;justify-content:flex-end;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.12)"><button type="button" class="btn" id="sRe">Değişiklikleri geri al</button><button class="btn p">Kaydet</button></div></form>`;
+  let logo = s.logo || "";
+  const lp = () => { $("#lp").innerHTML = logo ? thumb(logo) : U.logo($("#cM").value, $("#cA").value); $("#lRm").hidden = !logo; };
+  $("#lUp").onclick = () => pickFile(u => { logo = u; lp(); });
+  $("#lRm").onclick = () => { logo = ""; lp(); };
+  $("#cM").oninput = $("#cA").oninput = lp;
+  $$(".pre button").forEach(b => b.onclick = () => { $("#cM").value = b.dataset.m; $("#cA").value = b.dataset.a; lp(); });
+  $("#sRe").onclick = () => settings();
+  $("#sf").onsubmit = e => {
+    e.preventDefault();
+    $$("[data-s]").forEach(i => D.settings[i.dataset.s] = i.value.trim());
+    D.settings.colorMain = $("#cM").value; D.settings.colorAccent = $("#cA").value; D.settings.logo = logo;
+    if (!D.settings.name) { toast("İşletme adı boş olamaz", true); return; }
+    commit("İşletme bilgileri kaydedildi");
+  };
+}
+
+function backup() {
+  const json = JSON.stringify(D, null, 2);
+  $("#view").innerHTML = `<div class="card"><h3>Yedek al</h3><p class="mut" style="margin-top:0">Menünüzün tamamını (ürünler, kategoriler, ayarlar) tek bir dosya olarak saklayın.</p>
+      <div class="qa"><button class="btn p" id="dl">Yedeği indir (.json)</button><button class="btn" id="cp">Panoya kopyala</button></div>
+      <details style="margin-top:12px"><summary class="mut">Yedek içeriğini göster</summary><pre class="code">${esc(json.slice(0, 4000))}${json.length > 4000 ? "\n…" : ""}</pre></details></div>
+    <div class="card"><h3>Yedekten geri yükle</h3><p class="mut" style="margin-top:0">Daha önce aldığınız bir yedeği seçin ya da içeriğini yapıştırın. Mevcut menünün yerini alır.</p>
+      <div class="qa" style="margin-bottom:10px"><label class="btn">Dosya seç<input type="file" id="imf" accept="application/json,.json" hidden></label></div>
+      <textarea id="imt" placeholder="Yedek içeriğini buraya yapıştırın"></textarea><div class="qa" style="margin-top:10px"><button class="btn p" id="imb">Geri yükle</button></div></div>
+    <div class="card"><h3>Örnek menüye dön</h3><p class="mut" style="margin-top:0">Tüm değişiklikleri silip başlangıçtaki örnek menüyü yükler.</p><button class="btn d" id="rs">Örnek menüyü yükle</button></div>`;
+  $("#dl").onclick = () => {
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([json], { type: "application/json" })); a.download = "menu-yedek-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); toast("Yedek indirildi"); }
+    catch (e) { toast("İndirme başlatılamadı; “Panoya kopyala”yı kullanın.", true); }
+  };
+  $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(json); toast("Yedek panoya kopyalandı"); } catch (e) { toast("Kopyalanamadı. İçeriği göster'i açıp elle kopyalayın.", true); } };
+  $("#imf").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $("#imt").value = r.result; toast("Dosya okundu, “Geri yükle”ye basın"); }; r.readAsText(f); };
+  $("#imb").onclick = async () => {
+    let d; try { d = JSON.parse($("#imt").value); } catch (e) { return toast("Geçerli bir yedek değil.", true); }
+    if (!d || !Array.isArray(d.products) || !Array.isArray(d.categories)) return toast("Yedekte ürün veya kategori bulunamadı.", true);
+    if (!await ask("Yedek geri yüklensin mi?", `${d.products.length} ürün ve ${d.categories.length} kategori mevcut menünün yerini alacak.`, "Geri yükle")) return;
+    const snap = structuredClone(D); D = Store.normalize(d); commit("Yedek geri yüklendi", snap);
+  };
+  $("#rs").onclick = async () => {
+    if (!await ask("Örnek menü yüklensin mi?", "Mevcut ürünleriniz, kategorileriniz ve ayarlarınız örnek menüyle değiştirilecek.", "Örnek menüyü yükle")) return;
+    const snap = structuredClone(D); D = structuredClone(window.SEED); commit("Örnek menü yüklendi", snap);
+  };
+}
+
+function account() {
+  if (Store.mode === "github") {
+    const r = Store.repo;
+    $("#view").innerHTML = `<div class="card" style="max-width:620px"><h3>GitHub bağlantısı</h3>
+      <p style="margin-top:0">Değişiklikler <b>${esc(r.owner)}/${esc(r.repo)}</b> deposuna kaydedilir ve sitede genellikle 1–2 dakika içinde görünür.</p>
+      <p class="mut">Panele giriş, GitHub'da oluşturduğunuz erişim anahtarıyla yapılır. Anahtar yalnızca bu cihazın tarayıcısında saklanır. Başka bir cihazdan girmek için aynı anahtarı kullanabilir ya da yeni bir anahtar oluşturabilirsiniz.</p>
+      <p class="mut">Bir anahtarı iptal etmek için: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → anahtarı seçip <i>Delete</i>.</p>
+      <div class="qa"><a class="btn" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Anahtarlarımı yönet ↗</a><a class="btn" href="https://github.com/${esc(r.owner)}/${esc(r.repo)}/commits" target="_blank" rel="noopener">Değişiklik geçmişi ↗</a><button class="btn d" id="forget">Bu cihazdan çıkış yap</button></div></div>`;
+    $("#forget").onclick = async () => { await Store.logout(); showLogin(); };
+    return;
+  }
+  const demo = Store.mode !== "server";
+  $("#view").innerHTML = `<div class="card" style="max-width:520px"><h3>Şifre değiştir</h3>
+    ${demo ? `<p class="mut" style="margin:0">Şu an önizleme modundasınız: değişiklikler yalnızca bu tarayıcıda saklanır ve giriş şifresi <b>demo</b>'dur. Siteyi kendi sunucunuza yüklediğinizde ilk girişte kendi şifrenizi belirlersiniz.</p>` :
+    `<form id="pf"><label class="f"><span>Mevcut şifre</span><input type="password" id="c1" autocomplete="current-password" required></label>
+     <label class="f"><span>Yeni şifre <small>(en az 8 karakter)</small></span><input type="password" id="c2" autocomplete="new-password" minlength="8" required></label>
+     <label class="f"><span>Yeni şifre (tekrar)</span><input type="password" id="c3" autocomplete="new-password" required></label><button class="btn p">Şifreyi güncelle</button></form>`}</div>`;
+  if (demo) return;
+  $("#pf").onsubmit = async e => {
+    e.preventDefault();
+    if ($("#c2").value !== $("#c3").value) return toast("Yeni şifreler eşleşmiyor", true);
+    try { await Store.changePassword($("#c1").value, $("#c2").value); toast("Şifre güncellendi"); account(); } catch (err) { toast(err.message, true); }
+  };
+}
+
+/* ---------- Ürün formu ---------- */
+function editProduct(id, presetCat) {
+  const p = id ? D.products.find(x => x.id === id) : null;
+  if (!D.categories.length) { toast("Önce bir kategori ekleyin", true); view = "cats"; return render(); }
+  const cats = sortO([...D.categories]);
+  const st = p ? structuredClone(p) : { id: uid("p"), name: "", desc: "", price: "", categoryId: presetCat || cats[0].id, image: cats.find(c => c.id === (presetCat || cats[0].id))?.image || "", tags: [], featured: false, active: true };
+  modal(`<div class="mh"><h3>${p ? "Ürünü düzenle" : "Yeni ürün"}</h3><button class="ib" data-x aria-label="Kapat">×</button></div>
+    <form class="mb" id="ef"><div class="fgrid"><div>
+      <label class="f"><span>Ürün adı *</span><input type="text" id="eN" value="${esc(st.name)}" required maxlength="120"></label>
+      <div class="grid2" style="grid-template-columns:minmax(0,1fr) 150px"><label class="f"><span>Kategori *</span><select id="eC">${cats.map(c => `<option value="${esc(c.id)}" ${c.id === st.categoryId ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+        <label class="f"><span>Fiyat (${esc(D.settings.currency || "₺")}) *</span><input type="number" id="eP" min="0" step="0.5" value="${esc(st.price)}" required inputmode="decimal"></label></div>
+      <label class="f"><span>Açıklama / içerik</span><textarea id="eD" maxlength="600" placeholder="Malzemeler, porsiyon, ekstra bilgiler">${esc(st.desc)}</textarea></label>
+      <label class="f"><span>Etiketler</span></label><div class="tagset" id="eT">${[...new Set([...TAGS, ...st.tags])].map(t => `<button type="button" class="${st.tags.includes(t) ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+      <input type="text" id="eTn" placeholder="Yeni etiket yazıp Enter'a basın" style="margin-top:8px">
+      <div class="toggles"><label class="sw"><input type="checkbox" id="eA" ${st.active !== false ? "checked" : ""}><i></i>Menüde göster</label><label class="sw"><input type="checkbox" id="eF" ${st.featured ? "checked" : ""}><i></i>Şefin önerisi</label></div>
+    </div><div><label class="f"><span>Görsel</span></label><div id="eI"></div></div></div></form>
+    <div class="mf"><button class="btn" data-x>Vazgeç</button><button class="btn p" id="eS">${p ? "Kaydet" : "Ürünü ekle"}</button></div>`);
+  imagePicker($("#eI"), st.image, v => st.image = v);
+  $("#eT").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; const t = b.dataset.t; st.tags = st.tags.includes(t) ? st.tags.filter(x => x !== t) : [...st.tags, t]; b.classList.toggle("on"); };
+  $("#eTn").onkeydown = e => { if (e.key !== "Enter") return; e.preventDefault(); const t = e.target.value.trim().slice(0, 30); if (!t || st.tags.includes(t)) return; st.tags.push(t); $("#eT").insertAdjacentHTML("beforeend", `<button type="button" class="on" data-t="${esc(t)}">${esc(t)}</button>`); e.target.value = ""; };
+  $$("#md [data-x]").forEach(b => b.onclick = closeModal);
+  $("#ef").onsubmit = e => { e.preventDefault(); $("#eS").click(); };
+  $("#eS").onclick = () => {
+    const name = $("#eN").value.trim(), pr = parseFloat($("#eP").value);
+    if (!name) { $("#eN").focus(); return toast("Ürün adı gerekli", true); }
+    if (!isFinite(pr) || pr < 0) { $("#eP").focus(); return toast("Geçerli bir fiyat girin", true); }
+    Object.assign(st, { name, price: Math.round(pr * 100) / 100, desc: $("#eD").value.trim(), active: $("#eA").checked, featured: $("#eF").checked });
+    const newCat = $("#eC").value;
+    if (!p || p.categoryId !== newCat) st.order = Math.max(-1, ...D.products.filter(x => x.categoryId === newCat).map(x => x.order || 0)) + 1;
+    st.categoryId = newCat;
+    if (p) Object.assign(p, st); else D.products.push(st);
+    closeModal(); commit(p ? "Ürün güncellendi" : "Ürün eklendi");
+  };
+}
+
+function editCat(id) {
+  const c = id ? D.categories.find(x => x.id === id) : null;
+  const st = c ? structuredClone(c) : { name: "", image: "", active: true };
+  modal(`<div class="mh"><h3>${c ? "Kategoriyi düzenle" : "Yeni kategori"}</h3><button class="ib" data-x aria-label="Kapat">×</button></div>
+    <form class="mb" id="cf"><label class="f"><span>Kategori adı *</span><input type="text" id="cN" value="${esc(st.name)}" required maxlength="80"></label>
+    <label class="sw" style="margin-bottom:14px"><input type="checkbox" id="cAc" ${st.active !== false ? "checked" : ""}><i></i>Menüde göster</label>
+    <label class="f"><span>Kapak görseli</span></label><div id="cI" style="max-width:340px"></div></form>
+    <div class="mf"><button class="btn" data-x>Vazgeç</button><button class="btn p" id="cS">${c ? "Kaydet" : "Kategoriyi ekle"}</button></div>`);
+  imagePicker($("#cI"), st.image, v => st.image = v);
+  $$("#md [data-x]").forEach(b => b.onclick = closeModal);
+  $("#cf").onsubmit = e => { e.preventDefault(); $("#cS").click(); };
+  $("#cS").onclick = () => {
+    const name = $("#cN").value.trim(); if (!name) { $("#cN").focus(); return toast("Kategori adı gerekli", true); }
+    st.name = name; st.active = $("#cAc").checked;
+    if (c) Object.assign(c, st);
+    else { let sid = slug(name); while (D.categories.some(x => x.id === sid)) sid = slug(name) + "-" + Math.random().toString(36).slice(2, 5); D.categories.push({ ...st, id: sid, order: Math.max(-1, ...D.categories.map(x => x.order || 0)) + 1 }); }
+    closeModal(); commit(c ? "Kategori güncellendi" : "Kategori eklendi");
+  };
+}
+
+/* ---------- Liste etkileşimleri ---------- */
+function move(arr, item, dir) {
+  const s = sortO(arr); s.forEach((x, i) => x.order = i);
+  const i = s.indexOf(item), j = i + dir; if (j < 0 || j >= s.length) return;
+  [s[i].order, s[j].order] = [s[j].order, s[i].order];
+}
+$("#view").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.go) { view = b.dataset.go; return render(); }
+  if (b.dataset.show) { const p = D.products.find(x => x.id === b.dataset.show); p.active = true; return commit("Ürün yayına alındı"); }
+  const pr = b.closest("[data-p]"), cr = b.closest("[data-c]");
+  if (pr) {
+    const p = D.products.find(x => x.id === pr.dataset.p);
+    if ("ed" in b.dataset) return editProduct(p.id);
+    if ("feat" in b.dataset) { p.featured = !p.featured; return commit(p.featured ? "Şefin önerilerine eklendi" : "Önerilerden çıkarıldı"); }
+    if (b.dataset.mv) { move(D.products.filter(x => x.categoryId === p.categoryId), p, +b.dataset.mv); return commit("Sıralama güncellendi"); }
+    if ("del" in b.dataset) {
+      if (!await ask("Ürün silinsin mi?", `“${p.name}” menüden kalıcı olarak silinecek.`)) return;
+      const snap = structuredClone(D); D.products = D.products.filter(x => x !== p); return commit("Ürün silindi", snap);
+    }
+  }
+  if (cr) {
+    const c = D.categories.find(x => x.id === cr.dataset.c);
+    if ("ced" in b.dataset) return editCat(c.id);
+    if ("cpr" in b.dataset) { pf = { q: "", cat: c.id, st: "" }; view = "products"; return render(); }
+    if (b.dataset.cmv) { move(D.categories, c, +b.dataset.cmv); return commit("Sıralama güncellendi"); }
+    if ("cdel" in b.dataset) {
+      const n = D.products.filter(p => p.categoryId === c.id).length;
+      if (!await ask("Kategori silinsin mi?", n ? `“${c.name}” kategorisi ve içindeki ${n} ürün silinecek.` : `“${c.name}” kategorisi silinecek.`)) return;
+      const snap = structuredClone(D); D.categories = D.categories.filter(x => x !== c); D.products = D.products.filter(p => p.categoryId !== c.id);
+      return commit("Kategori silindi", snap);
+    }
+  }
+});
+$("#view").addEventListener("change", e => {
+  const t = e.target, pr = t.closest("[data-p]"), cr = t.closest("[data-c]");
+  if (pr && "price" in t.dataset) {
+    const v = parseFloat(t.value), p = D.products.find(x => x.id === pr.dataset.p);
+    if (!isFinite(v) || v < 0) { t.value = p.price; return toast("Geçerli bir fiyat girin", true); }
+    if (v === p.price) return;
+    p.price = Math.round(v * 100) / 100; return commit(`${p.name}: ${price(p.price, D.settings.currency)}`);
+  }
+  if (pr && "act" in t.dataset) { const p = D.products.find(x => x.id === pr.dataset.p); p.active = t.checked; return commit(t.checked ? "Ürün menüde gösteriliyor" : "Ürün menüden gizlendi"); }
+  if (cr && "cact" in t.dataset) { const c = D.categories.find(x => x.id === cr.dataset.c); c.active = t.checked; return commit(t.checked ? "Kategori yayında" : "Kategori gizlendi"); }
+});
+$("#view").addEventListener("keydown", e => { if (e.key === "Enter" && "price" in e.target.dataset) e.target.blur(); });
+$("#nav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.v; render(); window.scrollTo(0, 0); });
+
+/* ---------- Oturum ---------- */
+let setupMode = false;
+async function showLogin() {
+  $("#app").hidden = true; $("#login").hidden = false;
+  $("#lLogo").innerHTML = brandLogo();
+  const st = await Store.status().catch(() => ({ setup: false }));
+  if (st.authed) return enter();
+  setupMode = !!st.setup;
+  $("#lTitle").textContent = setupMode ? "İlk kurulum" : "Yönetim Paneli";
+  $("#lText").textContent = setupMode ? "Yönetim paneli için bir şifre belirleyin (en az 8 karakter)." : `${D.settings.name || "Menü"} yönetimine giriş yapın.`;
+  $("#pw2w").hidden = !setupMode; $("#lBtn").textContent = setupMode ? "Şifreyi kaydet ve başla" : "Giriş yap";
+  $("#pw").autocomplete = setupMode ? "new-password" : "current-password";
+  const demo = Store.mode === "demo", ghm = Store.mode === "github";
+  $("#lNote").hidden = !(demo || ghm);
+  $("#pwL").textContent = ghm ? "GitHub erişim anahtarı" : "Şifre";
+  $("#pw").placeholder = ghm ? "github_pat_…" : "";
+  if (ghm) {
+    const r = Store.repo;
+    $("#lText").textContent = `${D.settings.name || "Menü"} yönetimine GitHub anahtarınızla giriş yapın.`;
+    $("#lNote").innerHTML = `İlk kez mi giriyorsunuz? <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Yeni anahtar oluşturun ↗</a>: <b>Repository access</b> → <i>Only select repositories</i> → <b>${esc(r.owner)}/${esc(r.repo)}</b>; <b>Permissions</b> → <i>Contents</i>: <b>Read and write</b>. Oluşan anahtarı buraya yapıştırın. Anahtar yalnızca bu cihazda saklanır.`;
+  } else $("#lNote").innerHTML = "Önizleme modu: şifre <b>demo</b>. Yapılan değişiklikler yalnızca bu tarayıcıda saklanır; sunucuya yüklediğinizde tüm ziyaretçilere yansır.";
+  $("#pw").focus();
+}
+$("#lf").onsubmit = async e => {
+  e.preventDefault(); $("#lErr").textContent = "";
+  const pw = $("#pw").value;
+  try {
+    if (setupMode) { if (pw.length < 8) throw new Error("Şifre en az 8 karakter olmalı."); if (pw !== $("#pw2").value) throw new Error("Şifreler eşleşmiyor."); await Store.setup(pw); }
+    else await Store.login(pw);
+    $("#pw").value = $("#pw2").value = ""; enter();
+  } catch (err) { $("#lErr").textContent = err.message; }
+};
+async function enter() {
+  $("#login").hidden = true; $("#app").hidden = false;
+  const demo = Store.mode === "demo";
+  $("#mode").textContent = demo ? "Önizleme modu · bu tarayıcıda saklanır" : Store.mode === "github" ? "Canlı · GitHub'a kaydedilir, sitede 1–2 dk içinde görünür" : "Canlı · değişiklikler anında yayında";
+  $("#mode").classList.toggle("demo", demo);
+  render();
+  if (Store.mode === "github") {
+    try { const latest = await Store.loadLatest(); if (latest) { D = latest; render(); } }
+    catch (e) { toast(e.message, true); if (/anahtar/i.test(e.message)) showLogin(); }
+  }
+}
+$("#out").onclick = async () => { try { await Store.logout(); } catch (e) {} showLogin(); };
+
+Store.load().then(d => { D = d; showLogin(); });
+}
+</script>
+</body>
+</html>
