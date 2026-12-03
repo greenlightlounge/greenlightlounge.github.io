@@ -7,21 +7,21 @@
   "heroTitle": "Sabah kahvaltısından gece sohbetine",
   "heroText": "Taze hazırlanan tabaklar, ferah içecekler ve keyifli bir lounge atmosferi.",
   "announcement": "Hafta içi 08:00–12:00 arası kahvaltıya çay sınırsız.",
-  "address": "Paşabey Otel zemin kat, İstanbul",
-  "phone": "0 (212) 000 00 00",
-  "hours": "Pazartesi – Cumartesi: 07:30 – 01:00\nPazar: 09:00 – 01:00",
-  "instagram": "greenlightlounge",
+  "address": "Kızılırmak Mah., 58020 Merkez / Sivas (Medicana Hastanesi yanı)",
+  "phone": "546-644-04-02",
+  "hours": "Her gün 08:00 – 02:00",
+  "instagram": "greenlight_bistro",
   "wifi": "GreenLight_Misafir",
   "currency": "₺",
   "footerNote": "Fiyatlarımıza KDV dahildir. Servis, masa veya kuver ücreti alınmaz. Görseller temsilidir.",
-  "colorMain": "#1f6b5a",
-  "colorAccent": "#d9b36a",
-  "logo": "",
   "healthIntro": "Ürünlerimizin içerik, alerjen ve enerji bilgilerini her ürünün detayında bulabilirsiniz. Gıda alerjiniz veya intoleransınız varsa lütfen siparişten önce personelimize bildirin.",
   "allergenNote": "Tüm ürünlerimiz aynı mutfakta hazırlandığı için alerjen içermeyen ürünlerde de eser miktarda çapraz bulaşma olabilir.",
   "energyNote": "Enerji değerleri bir porsiyon içindir ve yaklaşık değerlerdir. Yetişkinlerin günlük ortalama enerji ihtiyacı yaklaşık 2000 kcal'dir.",
   "alcoholNote": "Menümüzdeki yiyecek ve içecekler alkol ve domuz kaynaklı bileşen içermez; içeren bir ürün olursa ürün bilgisinde ayrıca belirtilir.",
-  "qrNote": "Karekodu kullanamayan misafirlerimize içerik, alerjen ve fiyat bilgileri personelimiz tarafından basılı olarak sunulur."
+  "qrNote": "Karekodu kullanamayan misafirlerimize içerik, alerjen ve fiyat bilgileri personelimiz tarafından basılı olarak sunulur.",
+  "colorMain": "#1f6b5a",
+  "colorAccent": "#d9b36a",
+  "logo": ""
  },
  "categories": [
   {
@@ -1168,5 +1168,5 @@
    "pork": false
   }
  ],
- "updatedAt": "2026-12-03T14:46:10.474Z"
+ "updatedAt": "2026-12-03T14:48:44.602Z"
 }
