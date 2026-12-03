@@ -141,9 +141,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .at em{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:#fff4e0;color:#7a4d06;white-space:nowrap}
 .at em.z{background:var(--bg2);color:var(--mut)}
 .at small{color:var(--mut);font-size:13px;line-height:1.4}
-.at.on{background:#fbe3df;border-color:#e9a79c}
-.at.on b{text-decoration:line-through;color:#8c2a20}
-.at.on small::after{content:" · Menüde gizlendi";font-weight:700;color:#8c2a20}
+.at:disabled{cursor:default;opacity:.7}.at:disabled:hover{border-color:var(--line)}
+.al-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.al-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px;text-align:left;width:100%}
+.al-row:hover{border-color:var(--mainInk)}
+.al-row .im{width:56px;height:56px;border-radius:10px;overflow:hidden}
+.al-row b{display:block;font-size:15px}.al-row span{font-size:13px;color:var(--mut)}
+.al-row .pr{font-size:15px;margin:0}
 .md .facts{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;gap:8px;font-size:14px}
 .md .facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
 .md .facts dt{font-weight:800;color:var(--ink)}.md .facts dd{margin:0;color:var(--mut)}
@@ -237,7 +241,6 @@ footer a{color:var(--mainInk)}
         <button class="x" id="qx" aria-label="Aramayı temizle">×</button>
       </div>
       <p class="hint" id="hint">Ürün adı, içerik veya kategoriye göre arayabilirsiniz.</p>
-      <div class="filt" id="filt" aria-label="Alerjen filtresi"></div>
       <div id="secs"><div class="skel">Menü yükleniyor…</div></div>
     </div>
   </section>
@@ -264,7 +267,6 @@ footer a{color:var(--mainInk)}
   </div>
 </footer>
 
-<div class="tst" id="tst" role="status" aria-live="polite"></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md"></div></div>
 
 <script src="assets/photos.js?v=5"></script>
@@ -275,7 +277,7 @@ footer a{color:var(--mainInk)}
 {
 const $ = s => document.querySelector(s);
 const { esc, price, norm } = U;
-let D, cats = [], prods = [], byId = {}, q = "", excl = new Set();
+let D, cats = [], prods = [], byId = {}, q = "";
 
 function applySettings(s) {
   const main = U.color(s.colorMain, "#1f6b5a"), acc = U.color(s.colorAccent, "#d9b36a");
@@ -300,17 +302,16 @@ function applySettings(s) {
 }
 const ICONS = {
   energy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8Z"/></svg>',
-  ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
-  qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>'
+  ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>'
 };
 function renderHealth() {
   const s = D.settings;
-  const notes = [["energy", "Enerji (kalori)", s.energyNote], ["ban", "Alkol ve domuz içeriği", s.alcoholNote], ["qr", "Karekod menü", s.qrNote]].filter(n => n[2]);
+  const notes = [["energy", "Enerji (kalori)", s.energyNote], ["ban", "Alkol ve domuz içeriği", s.alcoholNote]].filter(n => n[2]);
   const count = k => prods.filter(p => (p.allergens || []).includes(k)).length;
   $("#hl").innerHTML = `<div class="notes">${notes.map(([ic, t, v]) => `<div class="note"><i>${ICONS[ic]}</i><div><b>${t}</b><p>${esc(v)}</p></div></div>`).join("")}</div>
     <div class="algp"><div class="top2"><div><h3>Bildirimi zorunlu 14 alerjen</h3><p>Her ürünün altında içerdiği alerjenler yazar.${s.allergenNote ? " " + esc(s.allergenNote) : ""}</p></div>
-      <span class="act">Dokunun: o alerjeni içeren ürünler menüde gizlenir</span></div>
-      <div class="agrid">${U.ALLERGENS.map(([k, name, desc]) => { const n = count(k); return `<button type="button" class="at${excl.has(k) ? " on" : ""}" data-al="${k}" aria-pressed="${excl.has(k)}">
+      <span class="act">Bir alerjene dokunun, içeren ürünleri görün</span></div>
+      <div class="agrid">${U.ALLERGENS.map(([k, name, desc]) => { const n = count(k); return `<button type="button" class="at" data-alv="${k}" ${n ? "" : "disabled"} aria-haspopup="dialog">
         <span class="n"><b>${esc(name)}</b><em class="${n ? "" : "z"}">${n ? n + " üründe" : "İçeren yok"}</em></span><small>${esc(desc)}</small></button>`; }).join("")}</div></div>`;
 }
 
@@ -320,10 +321,6 @@ const cur = () => D.settings.currency;
 const algH = p => (p.allergens || []).length ? `<div class="alg" aria-label="Alerjenler">${p.allergens.map(a => `<span>${esc(U.allergenName(a))}</span>`).join("")}</div>` : "";
 const kcalH = p => Number(p.kcal) > 0 ? `<span class="kc">${Math.round(p.kcal)} kcal</span>` : "";
 const extraH = p => [p.alcohol ? "Alkol içerir" : "", p.pork ? "Domuz kaynaklı bileşen içerir" : ""].filter(Boolean).map(t => `<span class="tag" style="background:#fbe3df;color:#8c2a20;border-color:#e9a79c">${t}</span>`).join("");
-function renderFilter() {
-  const used = U.ALLERGENS.filter(a => prods.some(p => (p.allergens || []).includes(a[0])));
-  $("#filt").innerHTML = used.length ? `<b>İçermesin:</b>` + used.map(a => `<button type="button" data-al="${a[0]}" class="${excl.has(a[0]) ? "on" : ""}" aria-pressed="${excl.has(a[0])}">${esc(a[1])}</button>`).join("") : "";
-}
 
 function renderStatic() {
   $("#rail").innerHTML = prods.filter(p => p.featured).map(p => `<button class="fcard" data-id="${esc(p.id)}">
@@ -341,7 +338,7 @@ function renderList() {
   const nq = norm(q.trim());
   let total = 0;
   const html = cats.map(c => {
-    const list = prods.filter(p => p.categoryId === c.id && (!nq || norm([p.name, p.desc, c.name, (p.tags || []).join(" ")].join(" ")).includes(nq)) && !(p.allergens || []).some(a => excl.has(a)));
+    const list = prods.filter(p => p.categoryId === c.id && (!nq || norm([p.name, p.desc, c.name, (p.tags || []).join(" ")].join(" ")).includes(nq)));
     total += list.length;
     if (!list.length) return "";
     return `<section class="sec" id="k-${esc(c.id)}"><h2>${esc(c.name)}</h2>${c.warning ? `<div class="warn" role="note">${esc(c.warning)}</div>` : ""}<div class="list">${list.map(p => `<button class="pc" data-id="${esc(p.id)}">
@@ -349,13 +346,12 @@ function renderList() {
       <div><div class="t"><h3>${esc(p.name)}</h3><span class="pr">${price(p.price, cur())}</span></div>
       ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}<div class="tags">${p.featured ? `<span class="tag s">Öneri</span>` : ""}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${extraH(p)}${kcalH(p)}</div>${algH(p)}</div></button>`).join("")}</div></section>`;
   }).join("");
-  $("#secs").innerHTML = total ? html : `<div class="empty"><b>Seçimlerinize uyan ürün bulunamadı.</b><br>Farklı bir kelime deneyin ya da alerjen filtresini azaltın.<br><button id="clr">Filtreleri temizle</button></div>`;
-  $("#hint").textContent = nq || excl.size ? `${total} ürün gösteriliyor` + (excl.size ? ` · ${[...excl].map(U.allergenName.bind(U)).join(", ")} içerenler gizlendi` : "") : "Ürün adı, içerik veya kategoriye göre arayabilirsiniz. Alerjiniz varsa aşağıdan içermemesi gerekenleri seçin.";
+  $("#secs").innerHTML = total ? html : `<div class="empty"><b>“${esc(q)}” için sonuç bulunamadı.</b><br>Farklı bir kelime deneyin.<br><button id="clr">Aramayı temizle</button></div>`;
+  $("#hint").textContent = nq ? `${total} ürün bulundu` : "Ürün adı, içerik veya kategoriye göre arayabilirsiniz.";
   $("#qx").style.display = q ? "block" : "none";
   activeChip = undefined; spy();
 }
 
-let tT; function toast(m) { const t = $("#tst"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("on"), 2400); }
 let lastFocus = null;
 function openP(id) {
   const p = prods.find(x => x.id === id); if (!p) return;
@@ -369,6 +365,16 @@ function openP(id) {
       <div><dt>Enerji</dt><dd>${Number(p.kcal) > 0 ? Math.round(p.kcal) + " kcal / porsiyon" : "Bilgi için personelimize danışın."}</dd></div>
       <div><dt>Alkol / domuz</dt><dd>${p.alcohol || p.pork ? [p.alcohol ? "Alkol içerir" : "", p.pork ? "Domuz kaynaklı bileşen içerir" : ""].filter(Boolean).join(", ") : "İçermez"}</dd></div>
     </dl></div>`;
+  $("#ov").classList.add("on"); document.body.style.overflow = "hidden";
+  $("#md .cl").focus();
+}
+function openAllergen(k) {
+  const a = U.ALLERGENS.find(x => x[0] === k); if (!a) return;
+  const list = cats.flatMap(c => prods.filter(p => p.categoryId === c.id && (p.allergens || []).includes(k)));
+  lastFocus = document.activeElement;
+  $("#md").innerHTML = `<button class="cl" aria-label="Kapat" style="background:var(--bg2);color:var(--ink)">×</button>
+    <div class="b" style="padding-top:24px"><span class="c">Alerjen</span><h3 id="mdT">${esc(a[1])} içeren ürünler</h3><p>${esc(a[2])}. Menümüzde ${list.length} üründe bulunur.</p>
+    <div class="al-list">${list.map(p => `<button class="al-row" data-id="${esc(p.id)}"><div class="im">${img(p.image, p.name)}</div><div><b>${esc(p.name)}</b><span>${esc(byId[p.categoryId]?.name || "")}</span></div><span class="pr">${price(p.price, cur())}</span></button>`).join("")}</div></div>`;
   $("#ov").classList.add("on"); document.body.style.overflow = "hidden";
   $("#md .cl").focus();
 }
@@ -425,8 +431,8 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => {
   const card = e.target.closest("[data-id]"); if (card) return openP(card.dataset.id);
   if (e.target.id === "ov" || e.target.closest(".cl")) return closeP();
-  if (e.target.id === "clr") { q = ""; $("#q").value = ""; excl.clear(); renderFilter(); renderList(); renderHealth(); $("#q").focus(); }
-  const al = e.target.closest("[data-al]"); if (al) { excl.has(al.dataset.al) ? excl.delete(al.dataset.al) : excl.add(al.dataset.al); renderFilter(); renderList(); renderHealth(); if (al.classList.contains("at")) toast(excl.has(al.dataset.al) ? `${U.allergenName(al.dataset.al)} içeren ürünler gizlendi` : `${U.allergenName(al.dataset.al)} içeren ürünler tekrar gösteriliyor`); }
+  if (e.target.id === "clr") { q = ""; $("#q").value = ""; renderList(); $("#q").focus(); }
+  const av = e.target.closest("[data-alv]"); if (av && !av.disabled) return openAllergen(av.dataset.alv);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#ov").classList.contains("on")) closeP(); });
 $("#q").addEventListener("input", e => { q = e.target.value; renderList(); });
@@ -441,7 +447,7 @@ Store.load().then(data => {
   cats = D.categories.filter(c => c.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
   byId = Object.fromEntries(cats.map(c => [c.id, c]));
   prods = D.products.filter(p => p.active !== false && byId[p.categoryId]).sort((a, b) => (a.order || 0) - (b.order || 0));
-  applySettings(D.settings); renderStatic(); renderFilter(); renderList();
+  applySettings(D.settings); renderStatic(); renderList();
 });
 }
 </script>
