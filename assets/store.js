@@ -247,6 +247,24 @@ window.Store = (() => {
 
 /* Ortak yardımcılar */
 window.U = {
+  /* Türk Gıda Kodeksi Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği Ek-1: alerjiye veya intoleransa neden olan 14 madde */
+  ALLERGENS: [
+    ["gluten", "Gluten", "Gluten içeren tahıllar (buğday, çavdar, arpa, yulaf vb.)"],
+    ["kabuklu", "Kabuklular", "Kabuklular (karides, yengeç, ıstakoz vb.)"],
+    ["yumurta", "Yumurta", "Yumurta ve yumurta ürünleri"],
+    ["balik", "Balık", "Balık ve balık ürünleri"],
+    ["yerfistigi", "Yer fıstığı", "Yer fıstığı ve ürünleri"],
+    ["soya", "Soya", "Soya fasulyesi ve ürünleri"],
+    ["sut", "Süt", "Süt ve süt ürünleri (laktoz dahil)"],
+    ["kuruyemis", "Sert kabuklu meyve", "Sert kabuklu meyveler (badem, fındık, ceviz, kaju, antep fıstığı vb.)"],
+    ["kereviz", "Kereviz", "Kereviz ve ürünleri"],
+    ["hardal", "Hardal", "Hardal ve ürünleri"],
+    ["susam", "Susam", "Susam tohumu ve ürünleri"],
+    ["sulfit", "Sülfit", "Kükürt dioksit ve sülfitler (10 mg/kg veya 10 mg/L üzeri)"],
+    ["lupin", "Acı bakla", "Acı bakla (lupin) ve ürünleri"],
+    ["yumusakca", "Yumuşakçalar", "Yumuşakçalar (midye, kalamar, ahtapot vb.)"]
+  ],
+  allergenName(k) { const a = this.ALLERGENS.find(x => x[0] === k); return a ? a[1] : k; },
   esc: s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]),
   price: (n, cur) => {
     const v = Number(n); if (!isFinite(v)) return "";

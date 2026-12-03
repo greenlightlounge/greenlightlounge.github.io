@@ -13,10 +13,15 @@
   "instagram": "greenlightlounge",
   "wifi": "GreenLight_Misafir",
   "currency": "₺",
-  "footerNote": "Fiyatlarımıza KDV dahildir. Görseller temsilidir. Alerjen bilgisi için lütfen personelimize danışın.",
+  "footerNote": "Fiyatlarımıza KDV dahildir. Servis, masa veya kuver ücreti alınmaz. Görseller temsilidir.",
   "colorMain": "#1f6b5a",
   "colorAccent": "#d9b36a",
-  "logo": ""
+  "logo": "",
+  "healthIntro": "Ürünlerimizin içerik, alerjen ve enerji bilgilerini her ürünün detayında bulabilirsiniz. Gıda alerjiniz veya intoleransınız varsa lütfen siparişten önce personelimize bildirin.",
+  "allergenNote": "Tüm ürünlerimiz aynı mutfakta hazırlandığı için alerjen içermeyen ürünlerde de eser miktarda çapraz bulaşma olabilir.",
+  "energyNote": "Enerji değerleri bir porsiyon içindir ve yaklaşık değerlerdir. Yetişkinlerin günlük ortalama enerji ihtiyacı yaklaşık 2000 kcal'dir.",
+  "alcoholNote": "Menümüzdeki yiyecek ve içecekler alkol ve domuz kaynaklı bileşen içermez; içeren bir ürün olursa ürün bilgisinde ayrıca belirtilir.",
+  "qrNote": "Karekodu kullanamayan misafirlerimize içerik, alerjen ve fiyat bilgileri personelimiz tarafından basılı olarak sunulur."
  },
  "categories": [
   {
@@ -24,84 +29,96 @@
    "name": "Kahvaltı",
    "image": "assets/photos/kahvalti.jpg",
    "active": true,
-   "order": 0
+   "order": 0,
+   "warning": ""
   },
   {
    "id": "baslangic",
    "name": "Başlangıçlar",
    "image": "assets/photos/corba.jpg",
    "active": true,
-   "order": 1
+   "order": 1,
+   "warning": ""
   },
   {
    "id": "salata",
    "name": "Salatalar",
    "image": "assets/photos/keci.jpg",
    "active": true,
-   "order": 2
+   "order": 2,
+   "warning": ""
   },
   {
    "id": "ana",
    "name": "Ana Yemekler",
    "image": "assets/photos/bonfile.jpg",
    "active": true,
-   "order": 3
+   "order": 3,
+   "warning": ""
   },
   {
    "id": "makarna",
    "name": "Makarnalar",
    "image": "assets/photos/alfredo.jpg",
    "active": true,
-   "order": 4
+   "order": 4,
+   "warning": ""
   },
   {
    "id": "pizza",
    "name": "Pizzalar",
    "image": "assets/photos/margherita.jpg",
    "active": true,
-   "order": 5
+   "order": 5,
+   "warning": ""
   },
   {
    "id": "burger",
    "name": "Burgerler",
    "image": "assets/photos/cheddar.jpg",
    "active": true,
-   "order": 6
+   "order": 6,
+   "warning": ""
   },
   {
    "id": "tatli",
    "name": "Tatlılar",
    "image": "assets/photos/sufle.jpg",
    "active": true,
-   "order": 7
+   "order": 7,
+   "warning": ""
   },
   {
    "id": "sicak",
    "name": "Sıcak İçecekler",
    "image": "assets/photos/latte.jpg",
    "active": true,
-   "order": 8
+   "order": 8,
+   "warning": ""
   },
   {
    "id": "soguk",
    "name": "Soğuk İçecekler",
    "image": "assets/photos/limonata.jpg",
    "active": true,
-   "order": 9
+   "order": 9,
+   "warning": ""
   },
   {
    "id": "mocktail",
    "name": "Mocktail & Shake",
    "image": "assets/photos/mojito.jpg",
    "active": true,
-   "order": 10
+   "order": 10,
+   "warning": ""
   },
   {
    "id": "nargile",
    "name": "Nargile",
    "image": "assets/photos/nargile.jpg",
    "active": true,
-   "order": 11
+   "order": 11,
+   "warning": "Nargile 18 yaşını doldurmamış kişilere sunulmaz. Tütün ürünleri sağlığınıza ciddi zarar verir."
   }
  ],
  "products": [
@@ -117,7 +134,15 @@
    ],
    "featured": true,
    "active": true,
-   "order": 0
+   "order": 0,
+   "allergens": [
+    "yumurta",
+    "sut",
+    "gluten"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p2",
@@ -131,7 +156,16 @@
    ],
    "featured": false,
    "active": true,
-   "order": 1
+   "order": 1,
+   "allergens": [
+    "yumurta",
+    "sut",
+    "gluten",
+    "susam"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p3",
@@ -145,7 +179,13 @@
    ],
    "featured": false,
    "active": true,
-   "order": 2
+   "order": 2,
+   "allergens": [
+    "yumurta"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p4",
@@ -157,7 +197,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 3
+   "order": 3,
+   "allergens": [
+    "yumurta"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p5",
@@ -171,7 +217,14 @@
    ],
    "featured": false,
    "active": true,
-   "order": 4
+   "order": 4,
+   "allergens": [
+    "yumurta",
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p6",
@@ -185,7 +238,14 @@
    ],
    "featured": false,
    "active": true,
-   "order": 5
+   "order": 5,
+   "allergens": [
+    "gluten",
+    "kereviz"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p7",
@@ -199,7 +259,15 @@
    ],
    "featured": false,
    "active": true,
-   "order": 6
+   "order": 6,
+   "allergens": [
+    "gluten",
+    "sut",
+    "yumurta"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p8",
@@ -213,7 +281,11 @@
    ],
    "featured": false,
    "active": true,
-   "order": 7
+   "order": 7,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p9",
@@ -227,7 +299,15 @@
    ],
    "featured": false,
    "active": true,
-   "order": 8
+   "order": 8,
+   "allergens": [
+    "gluten",
+    "yumurta",
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p10",
@@ -242,7 +322,14 @@
    ],
    "featured": true,
    "active": true,
-   "order": 9
+   "order": 9,
+   "allergens": [
+    "sut",
+    "kuruyemis"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p11",
@@ -254,7 +341,17 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 10
+   "order": 10,
+   "allergens": [
+    "gluten",
+    "sut",
+    "yumurta",
+    "balik",
+    "hardal"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p12",
@@ -268,7 +365,13 @@
    ],
    "featured": false,
    "active": true,
-   "order": 11
+   "order": 11,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p13",
@@ -280,7 +383,14 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 12
+   "order": 12,
+   "allergens": [
+    "gluten",
+    "yumurta"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p14",
@@ -294,7 +404,13 @@
    ],
    "featured": true,
    "active": true,
-   "order": 13
+   "order": 13,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p15",
@@ -306,7 +422,14 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 14
+   "order": 14,
+   "allergens": [
+    "sut",
+    "gluten"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p16",
@@ -318,7 +441,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 15
+   "order": 15,
+   "allergens": [
+    "balik"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p17",
@@ -330,7 +459,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 16
+   "order": 16,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p18",
@@ -342,7 +477,15 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 17
+   "order": 17,
+   "allergens": [
+    "gluten",
+    "sut",
+    "yumurta"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p19",
@@ -357,7 +500,13 @@
    ],
    "featured": false,
    "active": true,
-   "order": 18
+   "order": 18,
+   "allergens": [
+    "gluten"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p20",
@@ -371,7 +520,15 @@
    ],
    "featured": true,
    "active": true,
-   "order": 19
+   "order": 19,
+   "allergens": [
+    "gluten",
+    "kabuklu",
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p21",
@@ -385,7 +542,15 @@
    ],
    "featured": false,
    "active": true,
-   "order": 20
+   "order": 20,
+   "allergens": [
+    "gluten",
+    "sut",
+    "kuruyemis"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p22",
@@ -399,7 +564,14 @@
    ],
    "featured": false,
    "active": true,
-   "order": 21
+   "order": 21,
+   "allergens": [
+    "gluten",
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p23",
@@ -411,7 +583,14 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 22
+   "order": 22,
+   "allergens": [
+    "gluten",
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p24",
@@ -425,7 +604,14 @@
    ],
    "featured": false,
    "active": true,
-   "order": 23
+   "order": 23,
+   "allergens": [
+    "gluten",
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p25",
@@ -437,7 +623,16 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 24
+   "order": 24,
+   "allergens": [
+    "gluten",
+    "yumurta",
+    "hardal",
+    "susam"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p26",
@@ -449,7 +644,17 @@
    "tags": [],
    "featured": true,
    "active": true,
-   "order": 25
+   "order": 25,
+   "allergens": [
+    "gluten",
+    "sut",
+    "yumurta",
+    "hardal",
+    "susam"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p27",
@@ -463,7 +668,16 @@
    ],
    "featured": false,
    "active": true,
-   "order": 26
+   "order": 26,
+   "allergens": [
+    "gluten",
+    "sut",
+    "yumurta",
+    "susam"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p28",
@@ -477,7 +691,16 @@
    ],
    "featured": false,
    "active": true,
-   "order": 27
+   "order": 27,
+   "allergens": [
+    "gluten",
+    "yumurta",
+    "sut",
+    "susam"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p29",
@@ -489,7 +712,15 @@
    "tags": [],
    "featured": true,
    "active": true,
-   "order": 28
+   "order": 28,
+   "allergens": [
+    "gluten",
+    "sut",
+    "yumurta"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p30",
@@ -501,7 +732,15 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 29
+   "order": 29,
+   "allergens": [
+    "gluten",
+    "sut",
+    "yumurta"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p31",
@@ -513,7 +752,15 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 30
+   "order": 30,
+   "allergens": [
+    "gluten",
+    "sut",
+    "yumurta"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p32",
@@ -527,7 +774,13 @@
    ],
    "featured": false,
    "active": true,
-   "order": 31
+   "order": 31,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p33",
@@ -539,7 +792,11 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 32
+   "order": 32,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p34",
@@ -551,7 +808,11 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 33
+   "order": 33,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p35",
@@ -563,7 +824,11 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 34
+   "order": 34,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p36",
@@ -575,7 +840,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 35
+   "order": 35,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p37",
@@ -587,7 +858,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 36
+   "order": 36,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p38",
@@ -599,7 +876,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 37
+   "order": 37,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p39",
@@ -613,7 +896,11 @@
    ],
    "featured": false,
    "active": true,
-   "order": 38
+   "order": 38,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p40",
@@ -627,7 +914,11 @@
    ],
    "featured": false,
    "active": true,
-   "order": 0
+   "order": 0,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p41",
@@ -641,7 +932,11 @@
    ],
    "featured": false,
    "active": true,
-   "order": 1
+   "order": 1,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p42",
@@ -655,7 +950,11 @@
    ],
    "featured": false,
    "active": true,
-   "order": 2
+   "order": 2,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p43",
@@ -667,7 +966,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 3
+   "order": 3,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p44",
@@ -679,7 +984,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 4
+   "order": 4,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p45",
@@ -691,7 +1002,11 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 5
+   "order": 5,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p46",
@@ -703,7 +1018,11 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 6
+   "order": 6,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p47",
@@ -717,7 +1036,11 @@
    ],
    "featured": true,
    "active": true,
-   "order": 46
+   "order": 46,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p48",
@@ -729,7 +1052,11 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 47
+   "order": 47,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p49",
@@ -741,7 +1068,11 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 48
+   "order": 48,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p50",
@@ -753,7 +1084,13 @@
    "tags": [],
    "featured": false,
    "active": true,
-   "order": 49
+   "order": 49,
+   "allergens": [
+    "sut"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p51",
@@ -767,7 +1104,14 @@
    ],
    "featured": false,
    "active": true,
-   "order": 50
+   "order": 50,
+   "allergens": [
+    "sut",
+    "gluten"
+   ],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p52",
@@ -781,7 +1125,11 @@
    ],
    "featured": false,
    "active": true,
-   "order": 51
+   "order": 51,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p53",
@@ -795,7 +1143,11 @@
    ],
    "featured": true,
    "active": true,
-   "order": 52
+   "order": 52,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   },
   {
    "id": "p54",
@@ -809,7 +1161,11 @@
    ],
    "featured": false,
    "active": true,
-   "order": 53
+   "order": 53,
+   "allergens": [],
+   "kcal": null,
+   "alcohol": false,
+   "pork": false
   }
  ],
  "updatedAt": "2026-12-02T19:35:17.277Z"

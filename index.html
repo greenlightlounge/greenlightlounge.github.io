@@ -113,6 +113,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 .empty{text-align:center;padding:48px 16px;color:var(--mut)}
 .empty button{margin-top:12px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
 
+/* Sağlık ve bilgilendirme */
+.alg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.alg span{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:#fff4e0;color:#7a4d06;border:1px solid #f0dcb0}
+.kc{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.filt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}
+.filt b{font-size:14px;margin-right:4px}
+.filt button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:13px;font-weight:700}
+.filt button.on{background:#fbe3df;border-color:#e9a79c;color:#8c2a20;text-decoration:line-through}
+.warn{background:#fff4e0;border:1px solid #f0dcb0;color:#5e3c05;border-radius:14px;padding:12px 14px;margin:-4px 0 14px;font-size:14px;font-weight:600}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.hl .ic p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.hl ul{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px 14px;font-size:14px}
+.hl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:baseline}.hl li b{color:#7a4d06;font-size:13px}.hl li span{color:var(--mut)}
+.md .facts{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;gap:8px;font-size:14px}
+.md .facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
+.md .facts dt{font-weight:800;color:var(--ink)}.md .facts dd{margin:0;color:var(--mut)}
+
 /* Bilgi */
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .ic{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
@@ -196,11 +213,19 @@ footer a{color:var(--mainInk)}
         <button class="x" id="qx" aria-label="Aramayı temizle">×</button>
       </div>
       <p class="hint" id="hint">Ürün adı, içerik veya kategoriye göre arayabilirsiniz.</p>
+      <div class="filt" id="filt" aria-label="Alerjen filtresi"></div>
       <div id="secs"><div class="skel">Menü yükleniyor…</div></div>
     </div>
   </section>
 
-  <section class="band alt" id="bilgi" aria-labelledby="bT">
+  <section class="band alt" id="saglik" aria-labelledby="sT">
+    <div class="wrap">
+      <div class="hd"><div><h2 id="sT">Sağlık ve bilgilendirme</h2><p id="sIntro"></p></div></div>
+      <div class="hl" id="hl"></div>
+    </div>
+  </section>
+
+  <section class="band" id="bilgi" aria-labelledby="bT">
     <div class="wrap">
       <div class="hd"><div><h2 id="bT">Bize ulaşın</h2></div></div>
       <div class="info" id="info"></div>
@@ -211,21 +236,21 @@ footer a{color:var(--mainInk)}
 <footer>
   <div class="wrap">
     <p id="fNote"></p>
-    <div><a href="#ust">Başa dön ↑</a> · <a href="admin.html">Yönetim</a></div>
+    <div><a href="#saglik">Alerjen ve sağlık bilgisi</a> · <a href="#ust">Başa dön ↑</a></div>
   </div>
 </footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md"></div></div>
 
-<script src="assets/photos.js?v=4"></script>
-<script src="assets/seed.js?v=4"></script>
-<script src="assets/config.js?v=4"></script>
-<script src="assets/store.js?v=4"></script>
+<script src="assets/photos.js?v=5"></script>
+<script src="assets/seed.js?v=5"></script>
+<script src="assets/config.js?v=5"></script>
+<script src="assets/store.js?v=5"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const { esc, price, norm } = U;
-let D, cats = [], prods = [], byId = {}, q = "";
+let D, cats = [], prods = [], byId = {}, q = "", excl = new Set();
 
 function applySettings(s) {
   const main = U.color(s.colorMain, "#1f6b5a"), acc = U.color(s.colorAccent, "#d9b36a");
@@ -245,11 +270,24 @@ function applySettings(s) {
     ["Wi-Fi", s.wifi]
   ].filter(i => i[1]);
   $("#info").innerHTML = items.map(([k, v, raw]) => `<div class="ic"><b>${k}</b><span>${raw ? v : esc(v)}</span></div>`).join("");
+  $("#sIntro").textContent = s.healthIntro || "";
+  const box = (t, body) => `<div class="ic"><b>${t}</b>${body}</div>`;
+  $("#hl").innerHTML =
+    box("Alerjen bilgilendirmesi", `<p>Aşağıdaki 14 alerjenden içerdikleri, her ürünün altında ve detayında belirtilmiştir.${s.allergenNote ? " " + esc(s.allergenNote) : ""}</p><ul>${U.ALLERGENS.map(a => `<li><b>${esc(a[1])}</b><span>${esc(a[2])}</span></li>`).join("")}</ul>`) +
+    [["Enerji (kalori) bilgisi", s.energyNote], ["Alkol ve domuz içeriği", s.alcoholNote], ["Karekod menü", s.qrNote]]
+      .filter(x => x[1]).map(([t, v]) => box(t, `<p>${esc(v)}</p>`)).join("");
 }
 
 const img = (v, alt = "") => `<img src="${esc(Photos.src(v))}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const tagsH = p => (p.tags || []).length ? `<div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : "";
 const cur = () => D.settings.currency;
+const algH = p => (p.allergens || []).length ? `<div class="alg" aria-label="Alerjenler">${p.allergens.map(a => `<span>${esc(U.allergenName(a))}</span>`).join("")}</div>` : "";
+const kcalH = p => Number(p.kcal) > 0 ? `<span class="kc">${Math.round(p.kcal)} kcal</span>` : "";
+const extraH = p => [p.alcohol ? "Alkol içerir" : "", p.pork ? "Domuz kaynaklı bileşen içerir" : ""].filter(Boolean).map(t => `<span class="tag" style="background:#fbe3df;color:#8c2a20;border-color:#e9a79c">${t}</span>`).join("");
+function renderFilter() {
+  const used = U.ALLERGENS.filter(a => prods.some(p => (p.allergens || []).includes(a[0])));
+  $("#filt").innerHTML = used.length ? `<b>İçermesin:</b>` + used.map(a => `<button type="button" data-al="${a[0]}" class="${excl.has(a[0]) ? "on" : ""}" aria-pressed="${excl.has(a[0])}">${esc(a[1])}</button>`).join("") : "";
+}
 
 function renderStatic() {
   $("#rail").innerHTML = prods.filter(p => p.featured).map(p => `<button class="fcard" data-id="${esc(p.id)}">
@@ -259,23 +297,24 @@ function renderStatic() {
   $("#cats").innerHTML = cats.map(c => `<a class="cat" href="#k-${esc(c.id)}"><div class="im">${img(c.image, c.name)}</div>
     <span>${esc(c.name)}<em>${prods.filter(p => p.categoryId === c.id).length} ürün</em></span></a>`).join("");
   $("#chips").innerHTML = `<a class="chip" href="#menu" data-k="">Tümü</a>` + (prods.some(p => p.featured) ? `<a class="chip" href="#oneriler" data-k="oneriler">Öneriler</a>` : "") +
-    cats.map(c => `<a class="chip" href="#k-${esc(c.id)}" data-k="k-${esc(c.id)}">${esc(c.name)}</a>`).join("");
+    cats.map(c => `<a class="chip" href="#k-${esc(c.id)}" data-k="k-${esc(c.id)}">${esc(c.name)}</a>`).join("") +
+    `<a class="chip" href="#saglik" data-k="saglik">Alerjen & sağlık</a>`;
 }
 
 function renderList() {
   const nq = norm(q.trim());
   let total = 0;
   const html = cats.map(c => {
-    const list = prods.filter(p => p.categoryId === c.id && (!nq || norm([p.name, p.desc, c.name, (p.tags || []).join(" ")].join(" ")).includes(nq)));
+    const list = prods.filter(p => p.categoryId === c.id && (!nq || norm([p.name, p.desc, c.name, (p.tags || []).join(" ")].join(" ")).includes(nq)) && !(p.allergens || []).some(a => excl.has(a)));
     total += list.length;
     if (!list.length) return "";
-    return `<section class="sec" id="k-${esc(c.id)}"><h2>${esc(c.name)}</h2><div class="list">${list.map(p => `<button class="pc" data-id="${esc(p.id)}">
+    return `<section class="sec" id="k-${esc(c.id)}"><h2>${esc(c.name)}</h2>${c.warning ? `<div class="warn" role="note">${esc(c.warning)}</div>` : ""}<div class="list">${list.map(p => `<button class="pc" data-id="${esc(p.id)}">
       <div class="im">${img(p.image, p.name)}</div>
       <div><div class="t"><h3>${esc(p.name)}</h3><span class="pr">${price(p.price, cur())}</span></div>
-      ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}<div class="tags">${p.featured ? `<span class="tag s">Öneri</span>` : ""}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div></button>`).join("")}</div></section>`;
+      ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}<div class="tags">${p.featured ? `<span class="tag s">Öneri</span>` : ""}${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${extraH(p)}${kcalH(p)}</div>${algH(p)}</div></button>`).join("")}</div></section>`;
   }).join("");
-  $("#secs").innerHTML = total ? html : `<div class="empty"><b>“${esc(q)}” için sonuç bulunamadı.</b><br>Farklı bir kelime deneyin.<br><button id="clr">Aramayı temizle</button></div>`;
-  $("#hint").textContent = nq ? `${total} ürün bulundu` : "Ürün adı, içerik veya kategoriye göre arayabilirsiniz.";
+  $("#secs").innerHTML = total ? html : `<div class="empty"><b>Seçimlerinize uyan ürün bulunamadı.</b><br>Farklı bir kelime deneyin ya da alerjen filtresini azaltın.<br><button id="clr">Filtreleri temizle</button></div>`;
+  $("#hint").textContent = nq || excl.size ? `${total} ürün gösteriliyor` + (excl.size ? ` · ${[...excl].map(U.allergenName.bind(U)).join(", ")} içerenler gizlendi` : "") : "Ürün adı, içerik veya kategoriye göre arayabilirsiniz. Alerjiniz varsa aşağıdan içermemesi gerekenleri seçin.";
   $("#qx").style.display = q ? "block" : "none";
   activeChip = undefined; spy();
 }
@@ -286,7 +325,13 @@ function openP(id) {
   lastFocus = document.activeElement;
   $("#md").innerHTML = `<div class="im">${img(p.image, p.name)}</div><button class="cl" aria-label="Kapat">×</button>
     <div class="b"><span class="c">${esc(byId[p.categoryId]?.name || "")}${p.featured ? " · Şefin önerisi" : ""}</span><h3 id="mdT">${esc(p.name)}</h3>
-    ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}${tagsH(p)}<div class="pr">${price(p.price, cur())}</div></div>`;
+    ${tagsH(p)}<div class="pr">${price(p.price, cur())}</div>
+    <dl class="facts">
+      <div><dt>İçindekiler</dt><dd>${p.desc ? esc(p.desc) : "Bilgi için personelimize danışın."}</dd></div>
+      <div><dt>Alerjenler</dt><dd>${(p.allergens || []).length ? p.allergens.map(a => esc(U.allergenName(a))).join(", ") : "Bildirimi zorunlu 14 alerjenden içermez."}</dd></div>
+      <div><dt>Enerji</dt><dd>${Number(p.kcal) > 0 ? Math.round(p.kcal) + " kcal / porsiyon" : "Bilgi için personelimize danışın."}</dd></div>
+      <div><dt>Alkol / domuz</dt><dd>${p.alcohol || p.pork ? [p.alcohol ? "Alkol içerir" : "", p.pork ? "Domuz kaynaklı bileşen içerir" : ""].filter(Boolean).join(", ") : "İçermez"}</dd></div>
+    </dl></div>`;
   $("#ov").classList.add("on"); document.body.style.overflow = "hidden";
   $("#md .cl").focus();
 }
@@ -296,7 +341,7 @@ function closeP() { $("#ov").classList.remove("on"); document.body.style.overflo
 let activeChip, lockUntil = 0, lockY = 0, raf = 0;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const offset = () => $(".top").offsetHeight + $(".chips").offsetHeight + 12;
-const SECTIONS = () => [["oneriler", "oneriler"], ["kategoriler", null], ["menu", ""], ...cats.map(c => ["k-" + c.id, "k-" + c.id]), ["bilgi", null]]
+const SECTIONS = () => [["oneriler", "oneriler"], ["kategoriler", null], ["menu", ""], ...cats.map(c => ["k-" + c.id, "k-" + c.id]), ["saglik", "saglik"], ["bilgi", null]]
   .filter(([id]) => { const el = document.getElementById(id); return el && !el.hidden; });
 function mark(k) {
   if (k === activeChip) return; activeChip = k;
@@ -316,7 +361,7 @@ function spy() {
   for (const [id, k] of list) { if (document.getElementById(id).getBoundingClientRect().top <= y) key = k; else break; }
   const bilgi = document.getElementById("bilgi");
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && bilgi.getBoundingClientRect().top > y) {
-    const last = list.filter(([id]) => id.startsWith("k-")).pop(); if (last) key = last[1];
+    const last = list.filter(([id]) => id !== "bilgi" && document.getElementById(id).getBoundingClientRect().top < innerHeight).pop(); if (last) key = last[1];
   }
   mark(key);
 }
@@ -343,7 +388,8 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => {
   const card = e.target.closest("[data-id]"); if (card) return openP(card.dataset.id);
   if (e.target.id === "ov" || e.target.closest(".cl")) return closeP();
-  if (e.target.id === "clr") { q = ""; $("#q").value = ""; renderList(); $("#q").focus(); }
+  if (e.target.id === "clr") { q = ""; $("#q").value = ""; excl.clear(); renderFilter(); renderList(); $("#q").focus(); }
+  const al = e.target.closest("[data-al]"); if (al) { excl.has(al.dataset.al) ? excl.delete(al.dataset.al) : excl.add(al.dataset.al); renderFilter(); renderList(); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#ov").classList.contains("on")) closeP(); });
 $("#q").addEventListener("input", e => { q = e.target.value; renderList(); });
@@ -358,7 +404,7 @@ Store.load().then(data => {
   cats = D.categories.filter(c => c.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
   byId = Object.fromEntries(cats.map(c => [c.id, c]));
   prods = D.products.filter(p => p.active !== false && byId[p.categoryId]).sort((a, b) => (a.order || 0) - (b.order || 0));
-  applySettings(D.settings); renderStatic(); renderList();
+  applySettings(D.settings); renderStatic(); renderFilter(); renderList();
 });
 }
 </script>

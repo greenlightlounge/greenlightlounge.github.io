@@ -13,7 +13,12 @@ window.SEED = (() => {
     instagram: "greenlightlounge",
     wifi: "GreenLight_Misafir",
     currency: "₺",
-    footerNote: "Fiyatlarımıza KDV dahildir. Görseller temsilidir. Alerjen bilgisi için lütfen personelimize danışın.",
+    footerNote: "Fiyatlarımıza KDV dahildir. Servis, masa veya kuver ücreti alınmaz. Görseller temsilidir.",
+    healthIntro: "Ürünlerimizin içerik, alerjen ve enerji bilgilerini her ürünün detayında bulabilirsiniz. Gıda alerjiniz veya intoleransınız varsa lütfen siparişten önce personelimize bildirin.",
+    allergenNote: "Tüm ürünlerimiz aynı mutfakta hazırlandığı için alerjen içermeyen ürünlerde de eser miktarda çapraz bulaşma olabilir.",
+    energyNote: "Enerji değerleri bir porsiyon içindir ve yaklaşık değerlerdir. Yetişkinlerin günlük ortalama enerji ihtiyacı yaklaşık 2000 kcal'dir.",
+    alcoholNote: "Menümüzdeki yiyecek ve içecekler alkol ve domuz kaynaklı bileşen içermez; içeren bir ürün olursa ürün bilgisinde ayrıca belirtilir.",
+    qrNote: "Karekodu kullanamayan misafirlerimize içerik, alerjen ve fiyat bilgileri personelimiz tarafından basılı olarak sunulur.",
     colorMain: "#1f6b5a",
     colorAccent: "#d9b36a",
     logo: ""
@@ -30,9 +35,9 @@ window.SEED = (() => {
     ["sicak", "Sıcak İçecekler", "latte"],
     ["soguk", "Soğuk İçecekler", "limonata"],
     ["mocktail", "Mocktail & Shake", "mojito"],
-    ["nargile", "Nargile", "nargile"]
+    ["nargile", "Nargile", "nargile", "Nargile 18 yaşını doldurmamış kişilere sunulmaz. Tütün ürünleri sağlığınıza ciddi zarar verir."]
   ];
-  const categories = C.map(([id, name, art], i) => ({ id, name, image: "assets/photos/" + art + ".jpg", active: true, order: i }));
+  const categories = C.map(([id, name, art, warning], i) => ({ id, name, image: "assets/photos/" + art + ".jpg", warning: warning || "", active: true, order: i }));
 
   // [kategori, ad, açıklama, fiyat, görsel, etiketler, öneri]
   const P = [
@@ -91,8 +96,11 @@ window.SEED = (() => {
     ["nargile", "Premium Nargile", "Özel karışım aromalar, buzlu hortum", 600, "premium", ["18+"], true],
     ["nargile", "Meyveli Lüle", "Mevsim meyvesinden hazırlanan lüle (ek ücret)", 150, "lule", ["18+"], false]
   ];
+  /* Örnek alerjen bilgileri (tipik tariflere göre) — işletme kendi tariflerine göre panelden kontrol etmelidir */
+  const A = "yumurta,sut,gluten|yumurta,sut,gluten,susam|yumurta|yumurta|yumurta,sut|gluten,kereviz|gluten,sut,yumurta||gluten,yumurta,sut|sut,kuruyemis|gluten,sut,yumurta,balik,hardal|sut|gluten,yumurta|sut|sut,gluten|balik|sut|gluten,sut,yumurta|gluten|gluten,kabuklu,sut|gluten,sut,kuruyemis|gluten,sut|gluten,sut|gluten,sut|gluten,yumurta,hardal,susam|gluten,sut,yumurta,hardal,susam|gluten,sut,yumurta,susam|gluten,yumurta,sut,susam|gluten,sut,yumurta|gluten,sut,yumurta|gluten,sut,yumurta|sut||||sut|sut|sut|||||sut|sut||||||sut|sut,gluten|||".split("|");
   const products = P.map(([categoryId, name, desc, price, art, tags, featured], i) => ({
-    id: "p" + (i + 1), categoryId, name, desc, price, image: "assets/photos/" + art + ".jpg", tags, featured, active: true, order: i
+    id: "p" + (i + 1), categoryId, name, desc, price, image: "assets/photos/" + art + ".jpg", tags, featured, active: true, order: i,
+    allergens: (A[i] || "").split(",").filter(Boolean), kcal: null, alcohol: false, pork: false
   }));
   return { version: 1, settings, categories, products };
 })();
