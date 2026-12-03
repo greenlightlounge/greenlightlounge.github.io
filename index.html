@@ -122,10 +122,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .filt button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:13px;font-weight:700}
 .filt button.on{background:#fbe3df;border-color:#e9a79c;color:#8c2a20;text-decoration:line-through}
 .warn{background:#fff4e0;border:1px solid #f0dcb0;color:#5e3c05;border-radius:14px;padding:12px 14px;margin:-4px 0 14px;font-size:14px;font-weight:600}
-.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
-.hl .ic p{margin:6px 0 0;color:var(--mut);font-size:14px}
-.hl ul{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px 14px;font-size:14px}
-.hl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:baseline}.hl li b{color:#7a4d06;font-size:13px}.hl li span{color:var(--mut)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:18px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.note i{width:44px;height:44px;border-radius:12px;background:var(--bg2);color:var(--mainInk);display:grid;place-items:center}
+.note i svg{width:22px;height:22px}
+.note b{display:block;font-size:15px;margin-bottom:4px}
+.note p{margin:0;color:var(--mut);font-size:14px}
+.algp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.algp .top2{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.algp h3{font-size:24px}
+.algp .top2 p{margin:6px 0 0;color:var(--mut);font-size:14px;max-width:640px}
+.algp .act{font-size:13px;font-weight:700;color:var(--mainInk);white-space:nowrap}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.at{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;min-height:96px;transition:border-color .15s,background .15s}
+.at:hover{border-color:var(--mainInk)}
+.at .n{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.at b{font-size:15px}
+.at em{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:#fff4e0;color:#7a4d06;white-space:nowrap}
+.at em.z{background:var(--bg2);color:var(--mut)}
+.at small{color:var(--mut);font-size:13px;line-height:1.4}
+.at.on{background:#fbe3df;border-color:#e9a79c}
+.at.on b{text-decoration:line-through;color:#8c2a20}
+.at.on small::after{content:" · Menüde gizlendi";font-weight:700;color:#8c2a20}
 .md .facts{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;gap:8px;font-size:14px}
 .md .facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
 .md .facts dt{font-weight:800;color:var(--ink)}.md .facts dd{margin:0;color:var(--mut)}
@@ -140,6 +158,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 footer p{margin:0;max-width:640px;opacity:.85}
 footer a{color:var(--mainInk)}
 
+.tst{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;z-index:70;background:#13211d;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px)}
+.tst.on{opacity:1;transform:translate(-50%,0)}
 /* Ürün detay */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(5,15,12,.62);display:none;align-items:center;justify-content:center;padding:16px}
 .ov.on{display:flex}
@@ -161,6 +181,10 @@ footer a{color:var(--mainInk)}
  .pc .t{flex-direction:column;gap:2px}
  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .md{border-radius:22px 22px 0 0;max-height:94vh}.ov{align-items:end;padding:0}
+ .agrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .at{min-height:0;padding:10px 11px}.at .n{flex-direction:column;align-items:flex-start;gap:4px}.at b{font-size:14px}.at small{font-size:12px}
+ .note{padding:14px;grid-template-columns:38px minmax(0,1fr);gap:12px}.note i{width:38px;height:38px}
+ .algp .act{white-space:normal}
 }
 </style>
 </head>
@@ -240,6 +264,7 @@ footer a{color:var(--mainInk)}
   </div>
 </footer>
 
+<div class="tst" id="tst" role="status" aria-live="polite"></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md"></div></div>
 
 <script src="assets/photos.js?v=5"></script>
@@ -271,11 +296,22 @@ function applySettings(s) {
   ].filter(i => i[1]);
   $("#info").innerHTML = items.map(([k, v, raw]) => `<div class="ic"><b>${k}</b><span>${raw ? v : esc(v)}</span></div>`).join("");
   $("#sIntro").textContent = s.healthIntro || "";
-  const box = (t, body) => `<div class="ic"><b>${t}</b>${body}</div>`;
-  $("#hl").innerHTML =
-    box("Alerjen bilgilendirmesi", `<p>Aşağıdaki 14 alerjenden içerdikleri, her ürünün altında ve detayında belirtilmiştir.${s.allergenNote ? " " + esc(s.allergenNote) : ""}</p><ul>${U.ALLERGENS.map(a => `<li><b>${esc(a[1])}</b><span>${esc(a[2])}</span></li>`).join("")}</ul>`) +
-    [["Enerji (kalori) bilgisi", s.energyNote], ["Alkol ve domuz içeriği", s.alcoholNote], ["Karekod menü", s.qrNote]]
-      .filter(x => x[1]).map(([t, v]) => box(t, `<p>${esc(v)}</p>`)).join("");
+  renderHealth();
+}
+const ICONS = {
+  energy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8Z"/></svg>',
+  ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
+  qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>'
+};
+function renderHealth() {
+  const s = D.settings;
+  const notes = [["energy", "Enerji (kalori)", s.energyNote], ["ban", "Alkol ve domuz içeriği", s.alcoholNote], ["qr", "Karekod menü", s.qrNote]].filter(n => n[2]);
+  const count = k => prods.filter(p => (p.allergens || []).includes(k)).length;
+  $("#hl").innerHTML = `<div class="notes">${notes.map(([ic, t, v]) => `<div class="note"><i>${ICONS[ic]}</i><div><b>${t}</b><p>${esc(v)}</p></div></div>`).join("")}</div>
+    <div class="algp"><div class="top2"><div><h3>Bildirimi zorunlu 14 alerjen</h3><p>Her ürünün altında içerdiği alerjenler yazar.${s.allergenNote ? " " + esc(s.allergenNote) : ""}</p></div>
+      <span class="act">Dokunun: o alerjeni içeren ürünler menüde gizlenir</span></div>
+      <div class="agrid">${U.ALLERGENS.map(([k, name, desc]) => { const n = count(k); return `<button type="button" class="at${excl.has(k) ? " on" : ""}" data-al="${k}" aria-pressed="${excl.has(k)}">
+        <span class="n"><b>${esc(name)}</b><em class="${n ? "" : "z"}">${n ? n + " üründe" : "İçeren yok"}</em></span><small>${esc(desc)}</small></button>`; }).join("")}</div></div>`;
 }
 
 const img = (v, alt = "") => `<img src="${esc(Photos.src(v))}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
@@ -319,6 +355,7 @@ function renderList() {
   activeChip = undefined; spy();
 }
 
+let tT; function toast(m) { const t = $("#tst"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("on"), 2400); }
 let lastFocus = null;
 function openP(id) {
   const p = prods.find(x => x.id === id); if (!p) return;
@@ -388,8 +425,8 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => {
   const card = e.target.closest("[data-id]"); if (card) return openP(card.dataset.id);
   if (e.target.id === "ov" || e.target.closest(".cl")) return closeP();
-  if (e.target.id === "clr") { q = ""; $("#q").value = ""; excl.clear(); renderFilter(); renderList(); $("#q").focus(); }
-  const al = e.target.closest("[data-al]"); if (al) { excl.has(al.dataset.al) ? excl.delete(al.dataset.al) : excl.add(al.dataset.al); renderFilter(); renderList(); }
+  if (e.target.id === "clr") { q = ""; $("#q").value = ""; excl.clear(); renderFilter(); renderList(); renderHealth(); $("#q").focus(); }
+  const al = e.target.closest("[data-al]"); if (al) { excl.has(al.dataset.al) ? excl.delete(al.dataset.al) : excl.add(al.dataset.al); renderFilter(); renderList(); renderHealth(); if (al.classList.contains("at")) toast(excl.has(al.dataset.al) ? `${U.allergenName(al.dataset.al)} içeren ürünler gizlendi` : `${U.allergenName(al.dataset.al)} içeren ürünler tekrar gösteriliyor`); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#ov").classList.contains("on")) closeP(); });
 $("#q").addEventListener("input", e => { q = e.target.value; renderList(); });
