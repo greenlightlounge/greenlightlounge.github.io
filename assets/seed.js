@@ -11,6 +11,8 @@ window.SEED = (() => {
     phone: "0 (212) 000 00 00",
     hours: "Her gün 08:00 – 02:00",
     instagram: "greenlightlounge",
+    whatsapp: "",
+    mapQuery: "",
     wifi: "GreenLight_Misafir",
     currency: "₺",
     footerNote: "Fiyatlarımıza KDV dahildir. Servis, masa veya kuver ücreti alınmaz. Görseller temsilidir.",
