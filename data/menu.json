@@ -9,7 +9,7 @@
   "announcement": "Hafta içi 08:00–12:00 arası kahvaltıya çay sınırsız.",
   "address": "Expresso Cafe Bistro Lounge Sivas",
   "phone": "05466440402",
-  "hours": "Her gün 08:00 – 02:00",
+  "hours": "Çalışma saatleri\nPazartesi – Cumartesi: 07:30 – 01:00\nPazar: 09:00 – 01:00",
   "instagram": "greenlight_bistro",
   "wifi": "GreenLight_Misafir",
   "currency": "₺",
@@ -1168,5 +1168,5 @@
    "pork": false
   }
  ],
- "updatedAt": "2026-12-03T14:51:24.087Z"
+ "updatedAt": "2026-12-03T14:53:05.288Z"
 }
