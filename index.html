@@ -317,16 +317,38 @@ const CI = {
   ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
   wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg>'
 };
-/* "08:00 – 02:00" gibi tek bir saat aralığından açık/kapalı durumunu (İstanbul saatiyle) hesaplar */
+/* Çalışma saatlerinden (İstanbul saatiyle) açık/kapalı durumu. Desteklenen biçimler:
+   "Her gün 08:00 – 02:00" ya da satır satır "Pazartesi – Cumartesi: 07:30 – 01:00", "Pazar: 09:00 – 01:00", "Çarşamba: Kapalı" */
+const GUN = ["pazar", "pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi"];
+function schedule(hours) {
+  const sch = Array(7).fill(undefined);
+  for (const line of String(hours || "").split(/\n|;/)) {
+    const L = norm(line); if (!L.trim()) continue;
+    const tm = line.match(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/);
+    const val = tm ? [+tm[1] * 60 + +tm[2], +tm[3] * 60 + +tm[4]] : (/kapali/.test(L) ? null : undefined);
+    if (val === undefined) continue;
+    const found = []; const re = /(pazartesi|pazar|sali|carsamba|persembe|cumartesi|cuma)/g; let m;
+    while ((m = re.exec(L))) found.push(GUN.indexOf(m[1]));
+    let days = [];
+    if (/her gun|hergun|7\/24/.test(L) || !found.length) days = [0, 1, 2, 3, 4, 5, 6];
+    else if (found.length === 2 && /[–—-]|ile/.test(L.slice(L.indexOf(GUN[found[0]]), L.lastIndexOf(GUN[found[1]])))) { for (let d = found[0]; ; d = (d + 1) % 7) { days.push(d); if (d === found[1] || days.length > 7) break; } }
+    else days = found;
+    days.forEach(d => { if (sch[d] === undefined) sch[d] = val; });
+  }
+  return sch.some(x => x !== undefined) ? sch : null;
+}
 function openStatus(hours) {
-  const m = String(hours || "").match(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/);
-  if (!m || String(hours).match(/\d{1,2}[:.]\d{2}/g).length !== 2) return null;
-  const o = +m[1] * 60 + +m[2], c = +m[3] * 60 + +m[4];
-  const p = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
-  const now = +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value;
-  const isOpen = c > o ? now >= o && now < c : now >= o || now < c;
-  const f = t => String(Math.floor(t / 60) % 24).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
-  return isOpen ? { y: true, t: `Şu an açığız · Kapanış ${f(c)}` } : { y: false, t: `Şu an kapalıyız · Açılış ${f(o)}` };
+  const sch = schedule(hours); if (!sch) return null;
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Istanbul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const d = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.find(x => x.type === "weekday").value);
+  const t = +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value;
+  const f = m => String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  const y = sch[(d + 6) % 7], td = sch[d];
+  if (y && y[1] <= y[0] && t < y[1]) return { y: true, t: `Şu an açığız · Kapanış ${f(y[1])}` };
+  if (td && t >= td[0] && (td[1] <= td[0] || t < td[1])) return { y: true, t: `Şu an açığız · Kapanış ${f(td[1])}` };
+  if (td && t < td[0]) return { y: false, t: `Şu an kapalıyız · Bugün açılış ${f(td[0])}` };
+  for (let i = 1; i <= 7; i++) { const n = sch[(d + i) % 7]; if (n) { const day = i === 1 ? "Yarın" : ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"][(d + i) % 7]; return { y: false, t: `Şu an kapalıyız · ${day} açılış ${f(n[0])}` }; } }
+  return { y: false, t: "Şu an kapalıyız" };
 }
 function renderContact(s) {
   const ig = String(s.instagram || "").replace(/^@/, "").replace(/[^\w.]/g, "");

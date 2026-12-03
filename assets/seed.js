@@ -9,7 +9,7 @@ window.SEED = (() => {
     announcement: "Hafta içi 08:00–12:00 arası kahvaltıya çay sınırsız.",
     address: "Paşabey Otel zemin kat, İstanbul",
     phone: "0 (212) 000 00 00",
-    hours: "Her gün 08:00 – 02:00",
+    hours: "Pazartesi – Cumartesi: 07:30 – 01:00\nPazar: 09:00 – 01:00",
     instagram: "greenlightlounge",
     whatsapp: "",
     mapQuery: "",
