@@ -3,6 +3,8 @@ window.SEED = (() => {
   const settings = {
     name: "Green Light",
     subtitle: "Lounge · Bistro · Cafe",
+    splashOn: true,
+    splashText: "Taze lezzetler, ferah içecekler ve keyifli sohbetler için doğru yerdesiniz.",
     heroLabel: "Hoş geldiniz",
     heroTitle: "Sabah kahvaltısından gece sohbetine",
     heroText: "Taze hazırlanan tabaklar, ferah içecekler ve keyifli bir lounge atmosferi.",

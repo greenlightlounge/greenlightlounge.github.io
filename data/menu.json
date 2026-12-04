@@ -21,7 +21,9 @@
   "qrNote": "Karekodu kullanamayan misafirlerimize içerik, alerjen ve fiyat bilgileri personelimiz tarafından basılı olarak sunulur.",
   "colorMain": "#1f6b5a",
   "colorAccent": "#d9b36a",
-  "logo": ""
+  "logo": "",
+  "splashOn": true,
+  "splashText": "Taze lezzetler, ferah içecekler ve keyifli sohbetler için doğru yerdesiniz."
  },
  "categories": [
   {

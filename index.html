@@ -179,6 +179,39 @@ footer a{color:var(--mainInk)}
 
 .tst{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;z-index:70;background:#13211d;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px)}
 .tst.on{opacity:1;transform:translate(-50%,0)}
+
+/* Karşılama ekranı */
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));color:#fff;text-align:center;overflow:hidden;background:#0d2b24}
+.splash[hidden]{display:none!important}
+.splash .bg{position:absolute;inset:-4%;background:url(assets/hero.jpg) center/cover;transform:scale(1.08);animation:kb 14s ease-out forwards}
+.splash::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 80% at 50% 38%,color-mix(in srgb,var(--mainD) 55%,transparent),color-mix(in srgb,var(--mainD) 92%,#000) 78%)}
+.splash::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;z-index:2;background:var(--acc)}
+@keyframes kb{to{transform:scale(1)}}
+.sp{position:relative;z-index:3;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
+.sp>*{opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.sp>*:nth-child(1){animation-delay:.1s}.sp>*:nth-child(2){animation-delay:.3s}.sp>*:nth-child(3){animation-delay:.42s}.sp>*:nth-child(4){animation-delay:.54s}.sp>*:nth-child(5){animation-delay:.66s}.sp>*:nth-child(6){animation-delay:.8s}.sp>*:nth-child(7){animation-delay:.95s}
+@keyframes up{to{opacity:1;transform:none}}
+.sp-logo{position:relative;width:112px;height:112px;margin-bottom:22px;display:grid;place-items:center}
+.sp-logo::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 70%,transparent);animation:ring 3.2s ease-in-out infinite}
+.sp-logo::after{content:"";position:absolute;inset:-26px;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);animation:ring 3.2s ease-in-out .6s infinite}
+@keyframes ring{0%,100%{transform:scale(.96);opacity:.9}50%{transform:scale(1.04);opacity:.4}}
+.sp-logo svg,.sp-logo img{width:100%;height:100%;object-fit:cover;border-radius:22px;filter:drop-shadow(0 10px 28px rgba(0,0,0,.35))}
+.sp-hi{font-size:17px;font-weight:600;color:var(--acc)}
+.sp h1{font:400 clamp(46px,13vw,68px)/1 Marcellus,Georgia,serif;margin:8px 0 6px;color:#fff;text-wrap:balance}
+.sp-sub{font-size:15px;opacity:.85;letter-spacing:.02em}
+.sp-txt{margin:18px 0 0;font-size:17px;line-height:1.5;opacity:.92;max-width:360px;text-wrap:balance}
+.sp .open{margin-top:18px;background:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(6px)}
+.sp .open.y::before{background:#5fe0a5;box-shadow:0 0 0 4px rgba(95,224,165,.25)}.sp .open.n::before{background:#ff8a7a;box-shadow:0 0 0 4px rgba(255,138,122,.25)}
+.sp-go{margin-top:28px;width:100%;min-height:58px;border:0;border-radius:999px;background:var(--acc);color:#1f1a0c;font:800 18px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .15s}
+.sp-go:hover{transform:translateY(-2px)}.sp-go:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:4px}.sp-go svg{width:20px;height:20px}
+.sp-q{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px;width:100%}
+.sp-q a,.sp-q button{flex:1 1 0;min-width:0;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);backdrop-filter:blur(6px);color:#fff;font:700 13px Manrope,sans-serif;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px}
+.sp-q svg{width:18px;height:18px}
+.sp-q a:hover,.sp-q button:hover{background:rgba(255,255,255,.16)}
+.sp-wifi{margin-top:12px;font-size:14px;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 14px;width:100%}
+.splash.out{animation:out .55s ease forwards}
+@keyframes out{to{opacity:0;transform:scale(1.03);visibility:hidden}}
+@media (max-height:640px){.sp-logo{width:84px;height:84px;margin-bottom:14px}.sp-txt{margin-top:10px}.sp-go{margin-top:18px}}
 /* Ürün detay */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(5,15,12,.62);display:none;align-items:center;justify-content:center;padding:16px}
 .ov.on{display:flex}
@@ -208,6 +241,22 @@ footer a{color:var(--mainInk)}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="spName" hidden>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="sp">
+    <div class="sp-logo" id="spLogo"></div>
+    <div class="sp-hi" id="spHi">Hoş geldiniz</div>
+    <h1 id="spName">Green Light</h1>
+    <div class="sp-sub" id="spSub"></div>
+    <p class="sp-txt" id="spTxt"></p>
+    <span class="open" id="spOpen" hidden></span>
+    <div style="width:100%">
+      <button class="sp-go" id="spGo">Menüye gir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="sp-q" id="spQ"></div>
+      <div class="sp-wifi" id="spWifi" hidden></div>
+    </div>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#ust" id="brand"><span class="mark" id="mark"></span><span><b id="bName">Green Light</b><small id="bSub">Lounge · Bistro · Cafe</small></span></a>
@@ -284,10 +333,10 @@ footer a{color:var(--mainInk)}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="md" id="md"></div></div>
 
-<script src="assets/photos.js?v=6"></script>
-<script src="assets/seed.js?v=6"></script>
-<script src="assets/config.js?v=6"></script>
-<script src="assets/store.js?v=6"></script>
+<script src="assets/photos.js?v=7"></script>
+<script src="assets/seed.js?v=7"></script>
+<script src="assets/config.js?v=7"></script>
+<script src="assets/store.js?v=7"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -513,12 +562,57 @@ const step = d => { const r = $("#rail"); r.scrollBy({ left: d * (r.querySelecto
 $("#fPrev").addEventListener("click", () => step(-1)); $("#fNext").addEventListener("click", () => step(1));
 $("#rail").addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
 
+/* ---------- Karşılama ekranı ---------- */
+function greet() {
+  const h = +new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Istanbul", hour: "2-digit", hourCycle: "h23" }).format(new Date());
+  return h >= 5 && h < 12 ? "Günaydın" : h < 18 ? "İyi günler" : h < 23 ? "İyi akşamlar" : "İyi geceler";
+}
+function showSplash(s) {
+  const seen = (() => { try { return sessionStorage.getItem("gl_splash"); } catch (e) { return null; } })();
+  if (s.splashOn === false || seen || (location.hash && location.hash !== "#ust")) return;
+  const sp = $("#splash"), main = U.color(s.colorMain, "#1f6b5a"), acc = U.color(s.colorAccent, "#d9b36a");
+  $("#spLogo").innerHTML = s.logo ? `<img src="${esc(Photos.src(s.logo))}" alt="">` : U.logo(main, acc);
+  $("#spHi").textContent = greet() + ", hoş geldiniz";
+  $("#spName").textContent = s.name || "";
+  $("#spSub").textContent = s.subtitle || "";
+  $("#spTxt").textContent = s.splashText || ""; $("#spTxt").hidden = !s.splashText;
+  const st = openStatus(s.hours), op = $("#spOpen");
+  op.hidden = !st; if (st) { op.textContent = st.t; op.className = "open " + (st.y ? "y" : "n"); }
+  const ig = String(s.instagram || "").replace(/^@/, "").replace(/[^\w.]/g, "");
+  const mapQ = s.mapQuery || s.address || "";
+  $("#spQ").innerHTML = [
+    s.wifi && `<button type="button" id="spWf">${CI.wifi}Wi-Fi</button>`,
+    `<a href="#saglik" data-sp="saglik">${ICONS.ban.replace('<path d="M5.6 5.6l12.8 12.8"/>', '<path d="M12 8v5M12 16v.01"/>')}Alerjenler</a>`,
+    ig && `<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">${CI.ig}Instagram</a>`,
+    mapQ && `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQ)}" target="_blank" rel="noopener">${CI.pin}Konum</a>`
+  ].filter(Boolean).join("");
+  const wf = $("#spWf");
+  if (wf) wf.onclick = async () => {
+    const box = $("#spWifi"); box.hidden = false; box.textContent = s.wifi;
+    try { await navigator.clipboard.writeText(s.wifi); box.textContent = s.wifi + " · kopyalandı ✓"; } catch (e) {}
+  };
+  sp.hidden = false; document.body.style.overflow = "hidden";
+  const close = target => {
+    try { sessionStorage.setItem("gl_splash", "1"); } catch (e) {}
+    sp.classList.add("out"); document.body.style.overflow = "";
+    setTimeout(() => { sp.hidden = true; sp.classList.remove("out"); if (target) goTo(target); }, reduce ? 0 : 450);
+    document.removeEventListener("keydown", esc2);
+  };
+  const esc2 = e => { if (e.key === "Escape" || e.key === "Enter") close(); };
+  document.addEventListener("keydown", esc2);
+  $("#spGo").onclick = () => close();
+  $("#spQ").querySelector("[data-sp]")?.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); close("saglik"); });
+  let y0 = null; sp.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
+  sp.addEventListener("touchend", e => { if (y0 !== null && y0 - e.changedTouches[0].clientY > 70) close(); y0 = null; });
+  setTimeout(() => $("#spGo").focus({ preventScroll: true }), 300);
+}
+
 Store.load().then(data => {
   D = data;
   cats = D.categories.filter(c => c.active !== false).sort((a, b) => (a.order || 0) - (b.order || 0));
   byId = Object.fromEntries(cats.map(c => [c.id, c]));
   prods = D.products.filter(p => p.active !== false && byId[p.categoryId]).sort((a, b) => (a.order || 0) - (b.order || 0));
-  applySettings(D.settings); renderStatic(); renderList();
+  applySettings(D.settings); renderStatic(); renderList(); showSplash(D.settings);
 });
 }
 </script>
